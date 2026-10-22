@@ -17,7 +17,7 @@ const isolation = useIsolationStore()
     "
   >
     <LogoMark :size="18" />
-    <span class="text-[13px] font-semibold tracking-[-0.01em] text-text">InputSplit</span>
+    <span class="text-[13px] font-semibold tracking-[-0.01em] text-text">PadLane</span>
     <div class="flex-1" />
     <div class="no-drag"><StatusPill :status="isolation.uiStatus" /></div>
   </header>

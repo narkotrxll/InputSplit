@@ -1,6 +1,6 @@
 # Windows installer (NSIS). Build with `npm run dist:win` on Windows.
 appId: io.github.narkotrxll.inputsplit
-productName: InputSplit
+productName: PadLane
 copyright: Copyright (c) 2026 narkotrxll
 directories:
   output: dist
@@ -29,9 +29,9 @@ win:
     - target: nsis
       arch: [x64]
   icon: resources/icons/icon.ico
-  # InputSplit never needs administrator rights.
+  # PadLane never needs administrator rights.
   requestedExecutionLevel: asInvoker
-  # The installer is just InputSplit.exe; the version is in its file properties.
+  # The installer is just PadLane.exe; the version is in its file properties.
   artifactName: ${productName}.${ext}
 nsis:
   oneClick: false
@@ -40,10 +40,10 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: InputSplit
-  uninstallDisplayName: InputSplit
+  shortcutName: PadLane
+  uninstallDisplayName: PadLane
   license: LICENSE
   deleteAppDataOnUninstall: false
-  # Finds a running InputSplit although the installer has the same file name.
+  # Finds a running PadLane although the installer has the same file name.
   include: resources/installer.nsh
 publish: null

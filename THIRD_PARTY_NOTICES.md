@@ -1,6 +1,6 @@
 # Third-party notices
 
-InputSplit is licensed under the MIT License (see `LICENSE`). It builds on the work listed
+PadLane is licensed under the MIT License (see `LICENSE`). It builds on the work listed
 below. Each entry states what was used and under which license.
 
 ## Mechanisms ported (no files copied verbatim)
@@ -42,7 +42,7 @@ SOFTWARE.
 ```
 
 Not used: ProtoInput's OpenXinput dependency (GPL-3.0), EasyHook, BlackBone, Dear ImGui GUI.
-No ProtoInput binaries are distributed with InputSplit.
+No ProtoInput binaries are distributed with PadLane.
 
 ### NoFocusLoss — The Unlicense (public domain)
 

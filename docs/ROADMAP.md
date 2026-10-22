@@ -1,4 +1,4 @@
-# InputSplit — Roadmap
+# PadLane — Roadmap
 
 Legend: ✅ done · 🔧 implemented, needs verification on real Windows · ⏳ planned
 
@@ -81,7 +81,7 @@ to test), and checking the 🔧 items on real Windows (Phase 5).
 - ⏳ At least 5 real games with different input stacks (XInput native, Unity, Unreal, SDL,
   DirectInput) → `docs/COMPATIBILITY.md`
 - ⏳ Scenarios: focus loss, Alt+Tab, clicks on another monitor, typing, controller
-  reconnect, game exit during isolation, InputSplit exit, helper kill
+  reconnect, game exit during isolation, PadLane exit, helper kill
 - ⏳ CPU/RAM/latency measurements
 - ⏳ End-to-end UI tests (Playwright `_electron`, simulated backend) in CI
 
@@ -112,7 +112,7 @@ it has been observed on real hardware and recorded in `docs/COMPATIBILITY.md`.
 | C3 | Keyboard isolation | Typing 500 characters in Notepad: Probe counts 0 keyboard events (messages, raw input, `GetAsyncKeyState` hits). |
 | C4 | Mouse isolation | Moving and clicking across the TV: Probe counts 0 mouse events, focus stays on the other app, cursor never confined or moved. |
 | C5 | Clean stop | After Stop, Probe sees normal focus messages again and keyboard input when focused; 50 start/stop cycles without a crash. |
-| C6 | Fail-safe | Killing the helper (Task Manager) returns the Probe to normal behaviour within 1 s. Killing InputSplit.exe does the same. |
+| C6 | Fail-safe | Killing the helper (Task Manager) returns the Probe to normal behaviour within 1 s. Killing PadLane.exe does the same. |
 | C7 | Refusal | A process with an anti-cheat module or folder is refused with an explanation; nothing is injected. |
 | C8 | Real games | At least 3 real XInput games pass C1–C4 in Borderless Windowed. |
 | C9 | Overhead | Helper idle < 0.5 % CPU; no measurable frame-time change in the Probe (hook overhead < 1 µs/call). |

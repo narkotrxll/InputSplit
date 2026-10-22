@@ -75,4 +75,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: inputsplit-installer
-          path: dist/InputSplit.exe
+          path: dist/PadLane.exe

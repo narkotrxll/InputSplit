@@ -1,5 +1,5 @@
 /**
- * Profiles started by InputSplit itself instead of the dashboard's Start button:
+ * Profiles started by PadLane itself instead of the dashboard's Start button:
  *
  *  - "Play" on a profile (or in the tray): start the game if needed, wait for its window,
  *    then isolate it;
@@ -43,7 +43,7 @@ export interface AutomationOptions {
   seats: SeatsService
   profiles: ProfilesService
   logger: Logger
-  /** InputSplit's own processes, never offered as targets. */
+  /** PadLane's own processes, never offered as targets. */
   ownPids: () => number[]
   /** Starts the game (replaceable in tests). */
   launch?: (exePath: string) => Promise<void>

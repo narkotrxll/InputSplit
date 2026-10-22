@@ -116,7 +116,7 @@ export class OverlayWindows implements OverlayScreen {
       focusable: false,
       skipTaskbar: true,
       alwaysOnTop: true,
-      title: 'InputSplit FPS',
+      title: 'PadLane FPS',
       webPreferences: {
         contextIsolation: true,
         nodeIntegration: false,

@@ -31,7 +31,7 @@ node scripts\probe-log-summary.mjs path\to.log --last   # only the most recent r
 
 | Field | Meaning |
 |-------|---------|
-| `background` | The truth: `1` when the Probe window is really not the active window. Measured with `GetGUIThreadInfo`, which InputSplit does not hook, so it cannot be spoofed. |
+| `background` | The truth: `1` when the Probe window is really not the active window. Measured with `GetGUIThreadInfo`, which PadLane does not hook, so it cannot be spoofed. |
 | `running` | What the game believes: `1` when it has not received a deactivation message **and** `GetForegroundWindow()` returns its own window. `0` means it paused like a real game would. |
 
 Together they give the state of each second:
@@ -39,15 +39,15 @@ Together they give the state of each second:
 | `background` / `running` | State | When it is expected |
 |---|---|---|
 | `0` / `1` | Focused, running | You are using the Probe window normally. |
-| `1` / `0` | Paused, focus lost | Another window is active and InputSplit is not running (baseline, E2), or isolation was stopped (E7, E8). |
-| `1` / `1` | **Isolated** | Another window is active but the game still thinks it has focus. This is what InputSplit should produce (E3–E6). |
+| `1` / `0` | Paused, focus lost | Another window is active and PadLane is not running (baseline, E2), or isolation was stopped (E7, E8). |
+| `1` / `1` | **Isolated** | Another window is active but the game still thinks it has focus. This is what PadLane should produce (E3–E6). |
 | `0` / `0` | Odd | Really focused but paused. Can show for a second during a switch; if it persists, report it. |
 
 ## Signs that focus was lost
 
 - `running` goes from `1` to `0`. This is the decisive one: the game paused.
 - `deactivateApp` (`WM_ACTIVATEAPP(FALSE)`), `deactivate` (`WM_ACTIVATE(WA_INACTIVE)`) or
-  `killFocus` (`WM_KILLFOCUS`) grows. Without InputSplit each Alt+Tab adds 1 to each.
+  `killFocus` (`WM_KILLFOCUS`) grows. Without PadLane each Alt+Tab adds 1 to each.
   **While isolated (`1`/`1`) none of them may grow**; if one does, the activation shield
   missed a message even if `running` stayed `1`.
 - `mouseActivate` grows while isolated: a click on the game window reached it
@@ -60,7 +60,7 @@ Together they give the state of each second:
   controller while `running=1` (or always with `--always-poll`), so a flat `packets` during a
   pause is the game pausing, not lost input.
 - `packetsBackground` is the subset of `packets` read while `background=1`.
-  - E1 (`--always-poll`, no InputSplit): grows → Windows delivers XInput in background;
+  - E1 (`--always-poll`, no PadLane): grows → Windows delivers XInput in background;
     stays 0 while moving the stick → XInput is focus-gated on this Windows build.
   - E4 (isolated): must keep growing while the stick moves. Flat → controller input is lost.
 - `padConnected` is only refreshed while polling, so during a pause it shows the last value.
@@ -69,7 +69,7 @@ Together they give the state of each second:
   one; `diLost` counts reads that failed because Windows took the device away (focus loss).
   Isolated, `diChangesBackground` must grow while the stick moves.
 - `rawHid` / `rawHidBackground`: Raw Input records from HID gamepads/joysticks. The Probe
-  registers them *without* `RIDEV_INPUTSINK`, like most games, so without InputSplit
+  registers them *without* `RIDEV_INPUTSINK`, like most games, so without PadLane
   `rawHidBackground` stays 0. Isolated, it must grow while the stick moves. Xbox controllers
   usually report through XInput only; DualShock/DualSense and generic USB pads show up here.
 

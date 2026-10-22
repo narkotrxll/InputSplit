@@ -1,5 +1,5 @@
 /**
- * System tray: InputSplit keeps running here while a game is isolated, so the window can
+ * System tray: PadLane keeps running here while a game is isolated, so the window can
  * be closed without stopping anything. The menu always offers "Stop isolation".
  */
 import { Menu, nativeImage, Tray } from 'electron'
@@ -58,7 +58,7 @@ export class AppTray {
     const game = games.length > 0 ? games.join(', ') : null
     this.tray.setImage(live ? this.activeIcon : this.idleIcon)
     const isolating = game ? text.trayIsolating.replace('{game}', game) : ''
-    this.tray.setToolTip(live && game ? `InputSplit — ${isolating}` : 'InputSplit')
+    this.tray.setToolTip(live && game ? `PadLane — ${isolating}` : 'PadLane')
     this.tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: live && game ? isolating : text.trayNotIsolating, enabled: false },

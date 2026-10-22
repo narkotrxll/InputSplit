@@ -2,7 +2,7 @@ import type { Messages } from './en'
 
 export const tr: Messages = {
   app: {
-    name: 'InputSplit',
+    name: 'PadLane',
     tagline: 'Başkası çalışmaya devam ederken sen TV’de oyna.',
   },
   nav: {
@@ -29,11 +29,11 @@ export const tr: Messages = {
       isolatingChecking: 'Oyun kontrol ediliyor…',
       isolatingStarting: 'Oyuna bağlanılıyor…',
       isolatingStopping: 'Oyun normale döndürülüyor…',
-      isolatingBackend: 'InputSplit hizmeti başlatılıyor…',
+      isolatingBackend: 'PadLane hizmeti başlatılıyor…',
       active: 'Siz klavye ve fareyi başka yerde kullanırken oyun kontrolcüsünü elinde tutar.',
       limited: 'Yalıtım çalışıyor, ancak bu oyun için bazı korumalar kullanılamıyor.',
       error: 'Yalıtım başlatılamadı.',
-      backendError: 'InputSplit hizmeti kullanılamıyor.',
+      backendError: 'PadLane hizmeti kullanılamıyor.',
       disconnected: 'Yalıtım çalışıyor, ancak seçilen kontrolcü bağlı değil.',
     },
   },
@@ -47,14 +47,14 @@ export const tr: Messages = {
     simulated: 'Simüle edilmiş arka uç — geliştirme sürümü. Gerçek cihaz veya oyun kullanılmaz.',
     reason: {
       unsupportedPlatform:
-        'InputSplit yalnızca Windows 10 ve 11’de çalışır. Arayüz geliştirme amacıyla gösteriliyor.',
+        'PadLane yalnızca Windows 10 ve 11’de çalışır. Arayüz geliştirme amacıyla gösteriliyor.',
       helperMissing:
-        'Yerel yardımcı bulunamadı. InputSplit’i yeniden yükleyin (geliştiriciler: önce yerel katmanı derleyin).',
-      hookMissing: 'Yardımcının yanında InputSplitHook64.dll yok. InputSplit’i yeniden yükleyin.',
+        'Yerel yardımcı bulunamadı. PadLane’i yeniden yükleyin (geliştiriciler: önce yerel katmanı derleyin).',
+      hookMissing: 'Yardımcının yanında InputSplitHook64.dll yok. PadLane’i yeniden yükleyin.',
       helperCrashLoop: 'Yerel yardımcı arka arkaya birkaç kez çöktü.',
       helperExited: 'Yerel yardımcı beklenmedik şekilde durdu ve yeniden başlatılıyor.',
       protocolMismatch:
-        'Yerel yardımcı farklı bir InputSplit sürümüne ait. InputSplit’i yeniden yükleyin.',
+        'Yerel yardımcı farklı bir PadLane sürümüne ait. PadLane’i yeniden yükleyin.',
       helperStartFailed: 'Yerel yardımcı düzgün başlamadı.',
       stopped: 'Yerel yardımcı durduruldu.',
     },
@@ -109,7 +109,7 @@ export const tr: Messages = {
     gameGone: 'Bu pencere artık açık değil',
     protections: 'Korumalar',
     protectionsHint:
-      'InputSplit’in oyunun içinde değiştirdikleri. Yalnızca doğrulanan korumalar etkin olarak gösterilir.',
+      'PadLane’in oyunun içinde değiştirdikleri. Yalnızca doğrulanan korumalar etkin olarak gösterilir.',
     liveDiagnostics: 'Canlı tanılama',
     openDiagnostics: 'Tanılamayı aç',
     uptime: 'Çalışma süresi: {time}',
@@ -119,7 +119,7 @@ export const tr: Messages = {
     limitations: 'Bu oyun için bilinen kısıtlamalar',
     reasonCannotStart: {
       noTarget: 'Önce bir oyun seçin.',
-      backend: 'InputSplit hizmeti çalışmıyor.',
+      backend: 'PadLane hizmeti çalışmıyor.',
       blocked: 'Bu oyun yalıtılamaz.',
       checking: 'Oyun kontrol ediliyor…',
       noFeatures: 'En az bir korumayı açın.',
@@ -132,9 +132,9 @@ export const tr: Messages = {
       processExited: 'Oyun kapatıldığı için yalıtım sona erdi.',
       hookDisconnected: 'Oyunla bağlantı kesildi. Oyun normale döndü.',
       emergencyStop: 'Acil durum kısayoluyla durduruldu. Oyun normale döndü.',
-      helperShutdown: 'InputSplit hizmeti durduğu için yalıtım sona erdi.',
+      helperShutdown: 'PadLane hizmeti durduğu için yalıtım sona erdi.',
       helperCrashed:
-        'InputSplit hizmeti beklenmedik şekilde durdu. Güvenlik önlemleri oyunu normale döndürdü.',
+        'PadLane hizmeti beklenmedik şekilde durdu. Güvenlik önlemleri oyunu normale döndürdü.',
       error: 'Yalıtım bir hata nedeniyle sona erdi.',
     },
     counters: {
@@ -189,7 +189,7 @@ export const tr: Messages = {
       off: 'Kapalı',
     },
     reason: {
-      hookFailed: 'InputSplit bu korumayı oyunun içinde uygulayamadı.',
+      hookFailed: 'PadLane bu korumayı oyunun içinde uygulayamadı.',
       waitingForReads: 'Oyunda bir çubuğu oynatın veya bir düğmeye basın.',
       usesWindowsGamingInput:
         'Oyun kontrolcüleri yalnızca odaktaki pencerede çalışan Windows.Gaming.Input ile okuyor.',
@@ -216,43 +216,43 @@ export const tr: Messages = {
       'Bu oyun Windows.Gaming.Input kullanıyor. Odakta değilken kontrolcü girdisi durabilir.',
     gameInput: 'Bu oyun GameInput kullanıyor. Odakta değilken kontrolcü girdisi durabilir.',
     antiCheat:
-      'Bu oyun hile önleme kullanıyor. Koruma kapalı, bu yüzden InputSplit başlamadan önce yasaklanma riskini kabul etmenizi isteyecek.',
+      'Bu oyun hile önleme kullanıyor. Koruma kapalı, bu yüzden PadLane başlamadan önce yasaklanma riskini kabul etmenizi isteyecek.',
   },
   errors: {
-    invalidBackup: 'Bu dosya bir InputSplit yedeği değil.',
+    invalidBackup: 'Bu dosya bir PadLane yedeği değil.',
     title: 'Bir sorun oluştu',
     processNotFound: 'Oyun artık çalışmıyor. Yeniden başlatıp penceresini seçin.',
-    selfProcess: 'InputSplit kendini yalıtamaz.',
+    selfProcess: 'PadLane kendini yalıtamaz.',
     elevated:
-      'Oyun yönetici olarak çalışıyor. Oyunu normal başlatın veya InputSplit’i yönetici olarak çalıştırın.',
+      'Oyun yönetici olarak çalışıyor. Oyunu normal başlatın veya PadLane’i yönetici olarak çalıştırın.',
     accessDenied:
-      'Windows, InputSplit’in bu programa erişmesine izin vermiyor. Program korumalı olabilir.',
-    systemProcess: 'Bu, Windows’un bir parçası. InputSplit sistem programlarını asla değiştirmez.',
-    appContainer: 'Bu, korumalı alanda çalışan bir Store uygulaması. InputSplit bununla çalışamaz.',
+      'Windows, PadLane’in bu programa erişmesine izin vermiyor. Program korumalı olabilir.',
+    systemProcess: 'Bu, Windows’un bir parçası. PadLane sistem programlarını asla değiştirmez.',
+    appContainer: 'Bu, korumalı alanda çalışan bir Store uygulaması. PadLane bununla çalışamaz.',
     unsupportedArchitecture:
-      'Bu oyun ARM işlemciler için derlenmiş. InputSplit, Intel ve AMD işlemciler için 64 bit ve 32 bit oyunları destekler.',
+      'Bu oyun ARM işlemciler için derlenmiş. PadLane, Intel ve AMD işlemciler için 64 bit ve 32 bit oyunları destekler.',
     antiCheat:
-      'Bu oyun bir hile önleme sistemiyle korunuyor. InputSplit korunan oyunları reddeder, çünkü onları değiştirmek hesabınızın yasaklanmasına yol açabilir. Hile önleme korumasını Ayarlar’dan riski size ait olmak üzere kapatabilirsiniz.',
-    hookMissing: 'InputSplit’in bir parçası eksik. Lütfen uygulamayı yeniden yükleyin.',
-    hookInvalid: 'InputSplit’in bir parçası bozuk. Lütfen uygulamayı yeniden yükleyin.',
-    hookOutdated: 'Oyunda hâlâ eski bir InputSplit sürümü yüklü. Oyunu yeniden başlatın.',
+      'Bu oyun bir hile önleme sistemiyle korunuyor. PadLane korunan oyunları reddeder, çünkü onları değiştirmek hesabınızın yasaklanmasına yol açabilir. Hile önleme korumasını Ayarlar’dan riski size ait olmak üzere kapatabilirsiniz.',
+    hookMissing: 'PadLane’in bir parçası eksik. Lütfen uygulamayı yeniden yükleyin.',
+    hookInvalid: 'PadLane’in bir parçası bozuk. Lütfen uygulamayı yeniden yükleyin.',
+    hookOutdated: 'Oyunda hâlâ eski bir PadLane sürümü yüklü. Oyunu yeniden başlatın.',
     hookTimeout: 'Oyun zamanında yanıt vermedi. Oyun yüklenmeyi bitirince tekrar deneyin.',
     hookDisconnected: 'Oyunla bağlantı kesildi.',
     injectionFailed:
-      'InputSplit oyuna bağlanamadı. Virüsten koruma yazılımınız engellemiş olabilir.',
-    injectionTimeout: 'InputSplit bağlanırken oyun yanıt vermedi.',
-    attachFailed: 'InputSplit oyunun içinde başlatılamadı.',
-    pipeFailed: 'InputSplit oyunla bağlantı açamadı.',
-    processExited: 'InputSplit başlarken oyun kapandı.',
+      'PadLane oyuna bağlanamadı. Virüsten koruma yazılımınız engellemiş olabilir.',
+    injectionTimeout: 'PadLane bağlanırken oyun yanıt vermedi.',
+    attachFailed: 'PadLane oyunun içinde başlatılamadı.',
+    pipeFailed: 'PadLane oyunla bağlantı açamadı.',
+    processExited: 'PadLane başlarken oyun kapandı.',
     alreadyIsolated: 'Bu oyun zaten yalıtılmış.',
     riskDeclined: 'Yasaklanma riski kabul edilmediği için yalıtım iptal edildi.',
     alreadyRunning: 'Yalıtım zaten çalışıyor. Önce durdurun.',
     targetChanged: 'Seçilen oyun yeniden başlatıldı. Penceresini tekrar seçin.',
-    backendUnavailable: 'InputSplit hizmeti çalışmıyor.',
-    helperTimeout: 'InputSplit hizmeti zamanında yanıt vermedi.',
-    helperExited: 'InputSplit hizmeti durdu.',
-    helperCrashed: 'InputSplit hizmeti beklenmedik şekilde durdu. Oyun normale döndürüldü.',
-    protocolMismatch: 'InputSplit bileşenleri uyuşmuyor. Lütfen uygulamayı yeniden yükleyin.',
+    backendUnavailable: 'PadLane hizmeti çalışmıyor.',
+    helperTimeout: 'PadLane hizmeti zamanında yanıt vermedi.',
+    helperExited: 'PadLane hizmeti durdu.',
+    helperCrashed: 'PadLane hizmeti beklenmedik şekilde durdu. Oyun normale döndürüldü.',
+    protocolMismatch: 'PadLane bileşenleri uyuşmuyor. Lütfen uygulamayı yeniden yükleyin.',
     noFeatures: 'En az bir korumayı açın.',
     invalidExecutable: 'Lütfen geçerli bir .exe dosyası seçin.',
     profileNameTaken: 'Bu adda bir profil zaten var.',
@@ -344,7 +344,7 @@ export const tr: Messages = {
     bridge: {
       title: 'PlayStation ve Switch kumandaları Xbox kumandası olarak',
       hint: 'DualShock 4, DualSense ve Switch Pro, yalıtılmış oyunlara boş bir yuvada Xbox kumandası olarak görünür, sürücü gerekmez. Titreşim USB ile çalışır. Bu kumandaları görmeyen oyunlar için açın; onları zaten destekleyen bir oyun iki kez tepki verebilir.',
-      badge: 'InputSplit üzerinden',
+      badge: 'PadLane üzerinden',
     },
     rate: {
       measure: 'Yoklama hızını ölç',
@@ -425,7 +425,7 @@ export const tr: Messages = {
   },
   displays: {
     title: 'Ekran seçin',
-    hint: 'InputSplit, yalıtım başladığında oyun penceresini bu ekrana taşıyabilir ve durduğunda geri koyabilir. Ekran ayarlarınız asla değiştirilmez.',
+    hint: 'PadLane, yalıtım başladığında oyun penceresini bu ekrana taşıyabilir ve durduğunda geri koyabilir. Ekran ayarlarınız asla değiştirilmez.',
     primary: 'Ana',
     tv: 'TV',
     keep: 'Oyunu olduğu yerde bırak',
@@ -474,10 +474,10 @@ export const tr: Messages = {
   },
   settings: {
     title: 'Ayarlar',
-    subtitle: 'InputSplit’in varsayılanları ve davranışı.',
+    subtitle: 'PadLane’in varsayılanları ve davranışı.',
     general: 'Genel',
     closeToTray: 'Pencere kapatılınca tepside çalışmaya devam et',
-    closeToTrayHint: 'Yalıtım sürer; InputSplit’i tepsi simgesinden yeniden açın.',
+    closeToTrayHint: 'Yalıtım sürer; PadLane’i tepsi simgesinden yeniden açın.',
     startMinimized: 'Tepside gizli başlat',
     theme: 'Görünüm',
     themeDark: 'Koyu',
@@ -501,18 +501,18 @@ export const tr: Messages = {
     emergencyHotkeyHint: 'Bu pencere donmuş olsa bile tüm yalıtımları anında durdurur.',
     antiCheatProtection: 'Hile önleme koruması',
     antiCheatProtectionHint:
-      'InputSplit yüzünden hesabınız yasaklanmasın diye hile önleme kullanan oyunları reddeder. Önerilir.',
+      'PadLane yüzünden hesabınız yasaklanmasın diye hile önleme kullanan oyunları reddeder. Önerilir.',
     antiCheatOff:
-      'Kapalı. Yasaklanma riski size ait: InputSplit her çevrimiçi veya hile önlemeli oyundan önce uyarır.',
+      'Kapalı. Yasaklanma riski size ait: PadLane her çevrimiçi veya hile önlemeli oyundan önce uyarır.',
     antiCheatDialogTitle: 'Hile önleme koruması kapatılsın mı?',
     antiCheatDialogBody:
-      'InputSplit hile önleme kullanan oyunları artık reddetmez. Kendi kodunu oyuna bazı hileler gibi yükler ve bunu hile önleme sisteminden gizlemez.',
+      'PadLane hile önleme kullanan oyunları artık reddetmez. Kendi kodunu oyuna bazı hileler gibi yükler ve bunu hile önleme sisteminden gizlemez.',
     antiCheatDialogBan:
       'Oyun bu yüzden hesabınızı yasaklayabilir, bazen günler sonra ve kalıcı olarak.',
     antiCheatDialogBlock:
       'Bazı hile önleme sistemleri yine de oyunun açılmasını engeller ya da oyunu kapatır.',
     antiCheatDialogAsk:
-      'InputSplit her çevrimiçi veya hile önlemeli oyundan önce sizi yeniden uyarır.',
+      'PadLane her çevrimiçi veya hile önlemeli oyundan önce sizi yeniden uyarır.',
     antiCheatDialogConfirm: 'Kapat, riski kabul ediyorum',
     hotkeyRegistered: 'Kayıtlı',
     hotkeyNotRegistered: 'Kayıtlı değil — bu kısayolu başka bir uygulama kullanıyor olabilir',
@@ -528,7 +528,7 @@ export const tr: Messages = {
   about: {
     title: 'Hakkında',
     description:
-      'InputSplit, iki kişinin tek bir Windows bilgisayarı aynı anda kullanmasını sağlar: biri klavye ve fareyle çalışmaya devam eder, diğeri TV’de kontrolcüyle oynar.',
+      'PadLane, iki kişinin tek bir Windows bilgisayarı aynı anda kullanmasını sağlar: biri klavye ve fareyle çalışmaya devam eder, diğeri TV’de kontrolcüyle oynar.',
     version: 'Sürüm {version}',
     license: 'MIT Lisansı altında ücretsiz ve açık kaynak.',
     repository: 'Kaynak kodu',
@@ -544,16 +544,16 @@ export const tr: Messages = {
     },
     howItWorks: 'Nasıl çalışır',
     howItWorksBody:
-      'InputSplit, seçtiğiniz oyuna küçük bir bileşen yükler. Bu bileşen oyunun içinde odak değişimlerini gizler, kontrolcüyü etkin tutar ve klavyeyle fareyi engeller. Oyunun dışında hiçbir şey değişmez ve durdurduğunuzda her şey geri alınır.',
+      'PadLane, seçtiğiniz oyuna küçük bir bileşen yükler. Bu bileşen oyunun içinde odak değişimlerini gizler, kontrolcüyü etkin tutar ve klavyeyle fareyi engeller. Oyunun dışında hiçbir şey değişmez ve durdurduğunuzda her şey geri alınır.',
     risk: 'Sorumlu kullanın',
     riskBody:
-      'Başka bir programa kod yüklemek bazı hilelerin çalışma şeklidir. InputSplit varsayılan olarak hile önleme kullanan oyunları reddeder, ancak görünür koruması olmayan çevrimiçi oyunlar da bunu yasaklayabilir. Tek oyunculu veya çevrimdışı oyunlarla kullanın.',
+      'Başka bir programa kod yüklemek bazı hilelerin çalışma şeklidir. PadLane varsayılan olarak hile önleme kullanan oyunları reddeder, ancak görünür koruması olmayan çevrimiçi oyunlar da bunu yasaklayabilir. Tek oyunculu veya çevrimdışı oyunlarla kullanın.',
     technical: 'Teknik bilgiler',
   },
   onboarding: {
     step: 'Adım {n} / {total}',
     welcome: {
-      title: 'InputSplit’e hoş geldiniz',
+      title: 'PadLane’e hoş geldiniz',
       body: 'Bir bilgisayarı iki kişi paylaşın: biri klavye ve fareyle çalışır, diğeri kontrolcüyle oynar.',
       point1: 'Oyun penceresini ve kontrolcüyü seçin.',
       point2: '“Yalıtımı başlat”a basın.',
@@ -561,9 +561,9 @@ export const tr: Messages = {
     },
     risks: {
       title: 'Başlamadan önce',
-      body: 'Oyunun arka planda çalışmaya devam etmesi için InputSplit oyuna küçük bir bileşen yükler.',
+      body: 'Oyunun arka planda çalışmaya devam etmesi için PadLane oyuna küçük bir bileşen yükler.',
       point1: 'Hesabınızı korumak için hile önleme kullanan oyunlar varsayılan olarak reddedilir.',
-      point2: 'InputSplit’i tek oyunculu veya çevrimdışı oyunlarla kullanın.',
+      point2: 'PadLane’i tek oyunculu veya çevrimdışı oyunlarla kullanın.',
       point3: 'Bazı virüsten koruma programları bu teknik hakkında uyarı verebilir.',
       point4: 'Her şeyi durdurmak için istediğiniz zaman Ctrl+Alt+Shift+Q’ya basın.',
       acknowledge: 'Anladım',
@@ -596,7 +596,7 @@ export const tr: Messages = {
       'Günlükler yalnızca program adlarını ve teknik olayları içerir — yazdıklarınızı asla. Bu bilgisayarda kalırlar.',
   },
   tray: {
-    hint: 'InputSplit tepside çalışmaya devam ediyor.',
+    hint: 'PadLane tepside çalışmaya devam ediyor.',
   },
   shortcuts: {
     emergency: 'Acil durdurma',
@@ -605,7 +605,7 @@ export const tr: Messages = {
     play: 'Oyna',
     playHint: 'Gerekirse oyunu başlatır ve penceresi açılır açılmaz yalıtır.',
     autoStart: 'Bu oyun açıldığında yalıtımı otomatik başlat',
-    autoStartHint: 'InputSplit çalıştığı sürece, tepsiye gizlenmişken de çalışır.',
+    autoStartHint: 'PadLane çalıştığı sürece, tepsiye gizlenmişken de çalışır.',
     autoStartBadge: 'Otomatik',
     launching: '{name} başlatılıyor…',
     waiting: '{name} penceresi bekleniyor…',
@@ -634,15 +634,15 @@ export const tr: Messages = {
       'Tepsiye gizlenmiş olarak başlar, böylece otomatik profiller her zaman hazır olur.',
     notifications: 'Windows bildirimleri',
     notificationsHint:
-      'InputSplit arka plandayken yalıtım başladığında veya bittiğinde haber verir.',
+      'PadLane arka plandayken yalıtım başladığında veya bittiğinde haber verir.',
   },
   compat: {
     launcher:
       'Bu bir oyun başlatıcısı, oyunun kendisi değil. Oyunu buradan başlatın, ardından oyun penceresini seçin.',
     online:
-      'Bu bir çevrim içi oyun gibi görünüyor. InputSplit tek oyunculu ve çevrim dışı oyunlar için tasarlandı: burada çalışmayabilir ve oyunun kuralları bunu yasaklayabilir.',
+      'Bu bir çevrim içi oyun gibi görünüyor. PadLane tek oyunculu ve çevrim dışı oyunlar için tasarlandı: burada çalışmayabilir ve oyunun kuralları bunu yasaklayabilir.',
     riskOff:
-      'Hile önleme koruması kapalı. InputSplit bu oyunu yalıtmadan önce yasaklanma riskini kabul etmenizi isteyecek.',
+      'Hile önleme koruması kapalı. PadLane bu oyunu yalıtmadan önce yasaklanma riskini kabul etmenizi isteyecek.',
     badgeLauncher: 'Başlatıcı',
     badgeOnline: 'Çevrim içi',
     badgeBlocked: 'Korumalı',
@@ -652,7 +652,7 @@ export const tr: Messages = {
     lastTime: {
       works: 'Geçen sefer bu bilgisayarda bu oyunla her şey çalıştı.',
       limited: 'Geçen sefer bu bilgisayarda bazı korumalar bu oyunla çalışmadı.',
-      failed: 'Geçen sefer bu bilgisayarda InputSplit bu oyunun içinde başlayamadı.',
+      failed: 'Geçen sefer bu bilgisayarda PadLane bu oyunun içinde başlayamadı.',
     },
     noReads: {
       title: 'Oyun kumandayı okumuyor gibi görünüyor',
@@ -673,14 +673,14 @@ export const tr: Messages = {
     works: 'Çalışıyor! Oyunlar için bu kumanda kullanılacak.',
     displayTitle: 'Televizyonu seçin',
     displayBody:
-      'InputSplit, yalıtım başladığında oyunu bu ekrana taşıyabilir ve sonra geri koyabilir.',
+      'PadLane, yalıtım başladığında oyunu bu ekrana taşıyabilir ve sonra geri koyabilir.',
     skip: 'Atla',
   },
   updates: {
     title: 'Güncellemeler',
     auto: 'Otomatik güncelle',
     autoHint:
-      'Birkaç saatte bir GitHub’ı denetler ve yeni sürümleri arka planda indirir. InputSplit yeniden başlatıldığında kurulurlar.',
+      'Birkaç saatte bir GitHub’ı denetler ve yeni sürümleri arka planda indirir. PadLane yeniden başlatıldığında kurulurlar.',
     check: 'Şimdi denetle',
     checking: 'Denetleniyor…',
     upToDate: 'En son sürüme sahipsiniz ({version}).',
@@ -693,11 +693,11 @@ export const tr: Messages = {
     devBuild: 'Bu bir geliştirme sürümü: güncellemeler yalnızca yüklü uygulamada kurulur.',
     sidebar: 'Güncelleme var',
     ready: '{version} sürümü kurulmaya hazır',
-    readyHint: 'InputSplit’i bir sonraki kapatışınızda da kendiliğinden kurulur.',
+    readyHint: 'PadLane’i bir sonraki kapatışınızda da kendiliğinden kurulur.',
     restart: 'Yeniden başlat ve güncelle',
     sidebarReady: 'Güncellemek için yeniden başlat',
     errorUnreachable:
-      'GitHub InputSplit sürümlerini göstermiyor: depo gizli ya da henüz sürüm yok. Yeni sürümü elle indirin.',
+      'GitHub PadLane sürümlerini göstermiyor: depo gizli ya da henüz sürüm yok. Yeni sürümü elle indirin.',
     errorRateLimited: 'GitHub kontrolleri şimdilik sınırlıyor. Daha sonra tekrar deneyin.',
     downloadManually: 'Elle indir',
     checkedAt: '{time} itibarıyla kontrol edildi',
@@ -713,7 +713,7 @@ export const tr: Messages = {
     noGame: 'Oyun seçilmedi',
     twoPlayers: 'İki oyuncu',
     sameGameHint:
-      "İkisi için aynı oyun: profilinde Oyna'ya tekrar basın. InputSplit diğer oyuncu için boş bir kumanda ve ekranla ikinci bir kopya başlatır (oyun iki kopyaya izin veriyorsa).",
+      "İkisi için aynı oyun: profilinde Oyna'ya tekrar basın. PadLane diğer oyuncu için boş bir kumanda ve ekranla ikinci bir kopya başlatır (oyun iki kopyaya izin veriyorsa).",
     twoPlayersHint:
       'Aynı anda iki oyun, her biri kendi kontrolcüsüyle. Panelde her oyuncu için bir sekme görünür.',
   },
@@ -726,19 +726,19 @@ export const tr: Messages = {
     all: 'Tümü',
     emptyTitle: 'Yüklü oyun bulunamadı',
     emptyHint:
-      'InputSplit, Steam, Epic Games ve GOG Galaxy’ye bakar. Diğer oyunlar için bir profil oluşturun ve .exe dosyasını Gözat ile seçin.',
+      'PadLane, Steam, Epic Games ve GOG Galaxy’ye bakar. Diğer oyunlar için bir profil oluşturun ve .exe dosyasını Gözat ile seçin.',
     noMatch: 'Aramayla eşleşen oyun yok.',
     hasProfile: 'Profili var',
     rescan: 'Yeniden ara',
     exeHint:
-      'Oyun dosyasını InputSplit kendisi seçti. Oyun bulunamazsa veya açılmazsa doğru .exe dosyasını Gözat ile seçin.',
+      'Oyun dosyasını PadLane kendisi seçti. Oyun bulunamazsa veya açılmazsa doğru .exe dosyasını Gözat ile seçin.',
   },
   report: {
     button: 'Sorun bildir',
     title: 'Sorun bildir',
-    body: 'InputSplit, İndirilenler klasörüne bir rapor kaydeder ve GitHub’da ayrıntıları önceden doldurulmuş yeni bir kayıt açar. Orada ne olduğunu anlatın ve rapor dosyasını ekleyin.',
+    body: 'PadLane, İndirilenler klasörüne bir rapor kaydeder ve GitHub’da ayrıntıları önceden doldurulmuş yeni bir kayıt açar. Orada ne olduğunu anlatın ve rapor dosyasını ekleyin.',
     contents:
-      'Raporda uygulama sürümü, InputSplit ayarlarınız, günlük ve oyunun .exe adı bulunur. Pencere başlıkları ve dosyalarınız yer almaz.',
+      'Raporda uygulama sürümü, PadLane ayarlarınız, günlük ve oyunun .exe adı bulunur. Pencere başlıkları ve dosyalarınız yer almaz.',
     account: 'Göndermek için ücretsiz bir GitHub hesabı gerekir.',
     create: 'Rapor oluştur',
     done: 'Rapor kaydedildi',

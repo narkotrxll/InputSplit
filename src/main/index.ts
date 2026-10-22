@@ -6,7 +6,8 @@
  * this process dies and the fail-safe chain takes over (docs/ARCHITECTURE.md §3).
  */
 import { spawn } from 'node:child_process'
-import { join } from 'node:path'
+import { cpSync, existsSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
 import { app, dialog, nativeTheme, net, type BrowserWindow } from 'electron'
 import { controllerAlerts, type ControllerAlert } from '@shared/controller-alerts'
 import type { Controller, IsolationView } from '@shared/domain'
@@ -55,6 +56,8 @@ let sessionEnding = false
 /** "Restart and update" was clicked. */
 let installOnExit: { path: string; relaunch: boolean } | null = null
 
+migrateOldUserData()
+
 if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
@@ -64,7 +67,32 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 /**
- * Runs a downloaded update as InputSplit exits: silently (`/S`) into the existing install
+ * The app was called InputSplit before, and Electron keeps settings in a folder named after
+ * the app. On the first start under the new name, copy the old folder so settings, profiles
+ * and play time stay. Runs before anything opens files in the new folder.
+ */
+function migrateOldUserData(): void {
+  const userData = app.getPath('userData')
+  const oldUserData = join(dirname(userData), 'InputSplit')
+  if (
+    existsSync(join(userData, 'settings.json')) ||
+    !existsSync(join(oldUserData, 'settings.json'))
+  )
+    return
+  try {
+    cpSync(oldUserData, userData, {
+      recursive: true,
+      force: false,
+      filter: (source) =>
+        !basename(source).startsWith('Singleton') && basename(source) !== 'lockfile',
+    })
+  } catch {
+    // Starting with default settings is better than not starting.
+  }
+}
+
+/**
+ * Runs a downloaded update as PadLane exits: silently (`/S`) into the existing install
  * folder, and starting the new version afterwards after "Restart and update".
  */
 function startPendingUpdate(updates: UpdateService, logger: Logger): void {
@@ -86,7 +114,7 @@ async function main(): Promise<void> {
   hardenApp()
   const userData = app.getPath('userData')
   const logger = new Logger(join(userData, 'logs'))
-  logger.info(`InputSplit ${app.getVersion()} starting (Electron ${process.versions.electron})`)
+  logger.info(`PadLane ${app.getVersion()} starting (Electron ${process.versions.electron})`)
 
   const settings = new SettingsService(join(userData, 'settings.json'), (w) => logger.warn(w))
   const profiles = new ProfilesService(join(userData, 'profiles.json'), (w) => logger.warn(w))
@@ -155,7 +183,7 @@ async function main(): Promise<void> {
     // Chromium's network stack: uses the Windows proxy settings and certificate store.
     fetch: (input, init) => net.fetch(input instanceof URL ? input.href : input, init),
     runInstaller: async (path) => {
-      // The installer replaces this app, so it runs once InputSplit has shut down.
+      // The installer replaces this app, so it runs once PadLane has shut down.
       installOnExit = { path, relaunch: true }
       app.quit()
     },
@@ -256,7 +284,7 @@ async function main(): Promise<void> {
       .catch((error: unknown) => logger.warn(`Overlay shortcut failed: ${String(error)}`))
   })
 
-  // Vibration as feedback for the player, who may not see any screen showing InputSplit.
+  // Vibration as feedback for the player, who may not see any screen showing PadLane.
   const rumble = (slot: number | null, pattern: 'on' | 'off' | 'error') => {
     if (slot === null || !settings.get().rumbleFeedback) return
     if (backend.getState().status !== 'ready') return
@@ -479,7 +507,7 @@ async function main(): Promise<void> {
       } finally {
         shutdownDone = true
         startPendingUpdate(updates, logger)
-        logger.info('InputSplit stopped')
+        logger.info('PadLane stopped')
         logger.close()
         tray?.destroy()
         app.quit()

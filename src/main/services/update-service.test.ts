@@ -18,10 +18,10 @@ describe('compareVersions', () => {
 const installer = Buffer.from('fake installer bytes')
 const sha = createHash('sha256').update(installer).digest('hex')
 
-function release(tag: string, installerName = 'InputSplit.exe') {
+function release(tag: string, installerName = 'PadLane.exe') {
   return {
     tag_name: tag,
-    html_url: `https://github.com/narkotrxll/InputSplit/releases/tag/${tag}`,
+    html_url: `https://github.com/narkotrxll/PadLane/releases/tag/${tag}`,
     draft: false,
     prerelease: false,
     assets: [
@@ -81,7 +81,7 @@ describe('UpdateService', () => {
     updates.found.on((v) => found.push(v))
     expect((await updates.check()).status).toBe('ready')
     expect(await readFile(updates.readyInstaller()!)).toEqual(installer)
-    expect(updates.readyInstaller()).toMatch(/InputSplit\.exe$/)
+    expect(updates.readyInstaller()).toMatch(/PadLane\.exe$/)
     await updates.check()
     expect(updates.get().status).toBe('ready')
     expect(updates.get().latestVersion).toBe('0.2.0')

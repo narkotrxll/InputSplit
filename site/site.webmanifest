@@ -1,6 +1,6 @@
 {
-  "name": "InputSplit",
-  "short_name": "InputSplit",
+  "name": "PadLane",
+  "short_name": "PadLane",
   "start_url": "./",
   "display": "browser",
   "background_color": "#06060b",

@@ -1,6 +1,6 @@
 # Phase 0 — Research & Feasibility
 
-This document records what we learned before writing InputSplit's low-level code:
+This document records what we learned before writing PadLane's low-level code:
 what NoFocusLoss and ProtoInput actually do (read from their source), what Windows
 allows, what we reuse, and what is still unverified.
 
@@ -70,7 +70,7 @@ in the target).
 
 ### 1.6 Limitations and risks found in the code
 
-| # | Problem | Impact for InputSplit |
+| # | Problem | Impact for PadLane |
 |---|---------|-----------------------|
 | N1 | Only the single "largest" window is subclassed; it can be an invisible helper window. | Must subclass all top-level windows of the process and track new ones. |
 | N2 | Heavy work inside `DllMain` (MinHook init, `SetWindowLongPtr`) under the loader lock. | Must move initialisation to a worker thread. |
@@ -120,7 +120,7 @@ Unmaintained since September 2021 **[code]** (last commit).
 | **OpenXinput** | **GPL-3.0-or-later** | **Statically linked into `ProtoInputHooks`** (`OpenXinput$(PlatformArchitecture).lib` in `ProtoInputHooks.vcxproj`; `OpenXinputDllMain` called from `dllmain.cpp`). |
 
 **Consequence:** the distributed `ProtoInputHooks*.dll` is a combined work containing GPL
-code. Shipping it inside an MIT-licensed InputSplit would require complying with GPLv3 for
+code. Shipping it inside an MIT-licensed PadLane would require complying with GPLv3 for
 that binary (and arguably the whole bundle). We therefore **do not ship ProtoInput binaries**
 and **do not copy any OpenXinput code**. The MIT parts of ProtoInput may be adapted with its
 copyright notice retained.
@@ -184,7 +184,7 @@ game sees only the selected device GUID.
 - Hooks can be uninstalled through the pipe, but the DLL is never unloaded, and there is
   **no fail-safe**: if the host process dies, all hooks stay active.
 - `ProtoInputUtil` input locking is global (suspends Explorer) — the opposite of what
-  InputSplit needs (user A must keep the desktop).
+  PadLane needs (user A must keep the desktop).
 
 ### 2.6 Relevant issues **[reported]**
 
@@ -199,7 +199,7 @@ game sees only the selected device GUID.
 ### 2.7 Verdict
 
 ProtoInput is built for the **opposite** scenario: *every* participant uses fake input
-inside a game, and the real desktop is locked. InputSplit needs the desktop to keep real
+inside a game, and the real desktop is locked. PadLane needs the desktop to keep real
 input and the game to receive **only** its controller.
 
 Options considered:
@@ -226,7 +226,7 @@ comment, and ProtoInput's MIT notice is kept in `THIRD_PARTY_NOTICES.md`.
 
 ## 4. Windows input APIs and background behaviour
 
-| Mechanism | Default behaviour without focus | What InputSplit does | Status |
+| Mechanism | Default behaviour without focus | What PadLane does | Status |
 |-----------|---------------------------------|----------------------|--------|
 | Activation messages (`WM_ACTIVATE`, `WM_ACTIVATEAPP`, `WM_NCACTIVATE`, `WM_KILLFOCUS`) | Sent to the game on focus loss → many games pause/mute. | Swallow via window subclassing (NoFocusLoss technique) on all top-level windows. | Implemented, **[to verify]** per game |
 | Focus queries (`GetForegroundWindow`, `GetActiveWindow`, `GetFocus`) | Return the other user's window → engines (e.g. Unreal's foreground check, Unity "run in background" logic) stop processing input. | Hook and return the game's own window. | Implemented, **[to verify]** |
@@ -238,14 +238,14 @@ comment, and ProtoInput's MIT notice is kept in `THIRD_PARTY_NOTICES.md`.
 | DirectInput 8 | `DISCL_FOREGROUND` devices are unacquired when the window is not foreground → keyboard/mouse naturally isolated, **but DirectInput gamepads also stop**. | COM vtable patch of `SetCooperativeLevel` / `Acquire` / `GetDeviceState` / `GetDeviceData`: `DISCL_BACKGROUND` for game controllers only, re-acquire once after a lost device. | Implemented, **[to verify]** |
 | Windows.Gaming.Input | "A Windows application must have focus to receive input from a controller" (quoted from the namespace remarks in a Unity issue tracker entry) **[docs/reported]**. | Detect module, report *Limited Support*. | Not supported |
 | GameInput | Default focus policy delivers no background input; a game may opt in with `GameInputEnableBackgroundInput` **[docs]**. | Detect module, report *Limited Support*. Research result in §4.1. | Not supported yet |
-| SDL2/SDL3 | Drops joystick events when no SDL window has keyboard focus unless `SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS` **[docs]**. SDL learns focus from `WM_SETFOCUS`/`WM_KILLFOCUS`. | Subclass swallows `WM_KILLFOCUS`; when InputSplit launches a game itself we can also set the env var `SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1`. | Partially, **[to verify]** |
+| SDL2/SDL3 | Drops joystick events when no SDL window has keyboard focus unless `SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS` **[docs]**. SDL learns focus from `WM_SETFOCUS`/`WM_KILLFOCUS`. | Subclass swallows `WM_KILLFOCUS`; when PadLane launches a game itself we can also set the env var `SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1`. | Partially, **[to verify]** |
 | Exclusive fullscreen (DXGI) | Leaves fullscreen / minimises when focus is lost. | Cannot be fixed without breaking the other user. Require *Borderless Windowed*; explain in UI. | Documented limitation |
 | Steam Input | When the game is not foreground, Steam applies the *Desktop Configuration* → the gamepad may move the shared mouse **[reported]**. | Detect running Steam, show guidance: disable Steam Input for that game / disable the Desktop layout. | Guidance only |
 | Xbox Game Bar (Guide button) | Opens Game Bar on the *foreground* (other user's) screen. | Guidance: disable "Open Game Bar using this button on a controller". | Guidance only |
 
 ### 4.1 GameInput — research result (Phase 4)
 
-Question: can InputSplit make a GameInput game keep its controller in the background by
+Question: can PadLane make a GameInput game keep its controller in the background by
 intercepting `GameInputCreate` and changing the focus policy?
 
 What we know:
@@ -261,15 +261,15 @@ What we know:
 - A game usually calls `GameInputCreate` once at start-up, before the user starts isolation,
   and does not call `SetFocusPolicy` at all (it relies on the default). A hook on
   `GameInputCreate` alone would therefore miss the game's instance in the common case. It
-  only helps if `GameInputCreate` returns a process-wide object (then InputSplit could call
+  only helps if `GameInputCreate` returns a process-wide object (then PadLane could call
   `SetFocusPolicy` on its own reference) **[to verify]**.
-- Whether readings are filtered inside the game process (where InputSplit's focus spoofing
+- Whether readings are filtered inside the game process (where PadLane's focus spoofing
   might already help) or by the GameInput service against the real foreground window is not
   documented **[to verify]**.
 
 Conclusion: a GameInput hook is feasible only per API version, using `QueryInterface` with the
 exact interface IDs of each version before touching a vtable, and it can only be validated with
-a GameInput game on real Windows. Until then InputSplit keeps the safe behaviour: it detects
+a GameInput game on real Windows. Until then PadLane keeps the safe behaviour: it detects
 `GameInput.dll`, warns before the start and reports *Limited support*. Next steps (roadmap):
 pin the interface IDs and `SetFocusPolicy` index per version from the GameInput headers, add a
 GameInput reader to the Probe, and check on Windows whether one `SetFocusPolicy` call on a
@@ -280,13 +280,13 @@ fresh instance changes the game's input.
 ## 5. Hard Windows limits
 
 1. **One input desktop, one keyboard focus.** Windows has exactly one foreground window
-   per interactive session. InputSplit cannot give two people "real" focus; it makes the
+   per interactive session. PadLane cannot give two people "real" focus; it makes the
    game *not care* about focus.
-2. **Injection requires same-or-higher integrity.** A non-elevated InputSplit cannot inject
+2. **Injection requires same-or-higher integrity.** A non-elevated PadLane cannot inject
    into a game running as administrator (UIPI / integrity levels). We report this; we do not
    self-elevate silently.
 3. **Bitness.** A 64-bit process loads only 64-bit DLLs, a 32-bit process only 32-bit DLLs.
-   InputSplit ships both (`InputSplitHook64.dll`, `InputSplitHook32.dll`); the 64-bit helper
+   PadLane ships both (`InputSplitHook64.dll`, `InputSplitHook32.dll`); the 64-bit helper
    starts `LoadLibraryW` of the game's own 32-bit `kernel32.dll` in 32-bit games, so no
    32-bit injector process is needed. ARM64 games are refused.
 4. **Protected processes / AppContainer.** Protected (PPL) processes cannot be opened;

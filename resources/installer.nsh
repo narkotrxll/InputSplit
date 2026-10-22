@@ -1,6 +1,6 @@
-; Custom NSIS script for the InputSplit installer (electron-builder `nsis.include`).
+; Custom NSIS script for the PadLane installer (electron-builder `nsis.include`).
 
-; The installer file is called InputSplit.exe, the same as the app. electron-builder's
+; The installer file is called PadLane.exe, the same as the app. electron-builder's
 ; stock "is the app running?" check skips itself when the installer's own process has the
 ; app's file name, so the installer would try to replace files the running app still holds.
 ; This is the same check without that guard: it finds the app by its install folder
@@ -25,6 +25,8 @@
     inputsplit_stop:
     DetailPrint "$(appClosing)"
     !insertmacro KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 0
+    ; The app was called InputSplit.exe before the rename.
+    !insertmacro KILL_PROCESS "InputSplit.exe" 0
     StrCpy $R1 0
     inputsplit_wait:
       Sleep 1000

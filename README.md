@@ -1,30 +1,30 @@
 <div align="center">
 
-<img src="resources/icons/icon.png" width="88" alt="InputSplit logo" />
+<img src="resources/icons/icon.png" width="88" alt="PadLane logo" />
 
-# InputSplit
+# PadLane
 
 **Play on the TV with a controller while someone else keeps working on the same Windows PC.**
 
 Free and open source · Windows 10/11 · MIT License
 
-[**Download InputSplit.exe**](https://github.com/narkotrxll/InputSplit/releases/latest) ·
-[Website](https://narkotrxll.github.io/InputSplit/) ·
+[**Download PadLane.exe**](https://github.com/narkotrxll/PadLane/releases/latest) ·
+[Website](https://narkotrxll.github.io/PadLane/) ·
 [Support the author ❤](https://donatello.to/Narkotroll)
 
 </div>
 
-![InputSplit: one PC, two people. One plays, one works.](site/assets/social-preview.png)
+![PadLane: one PC, two people. One plays, one works.](site/assets/social-preview.png)
 
 > [!NOTE]
 > **Version 0.1.x.** Tested on real Windows by two people at once: one played on the TV with a
-> controller while the other kept working on the monitors. InputSplit is made for
+> controller while the other kept working on the monitors. PadLane is made for
 > **single-player and offline games** (see [Use responsibly](#use-responsibly)). Per-game
 > results go into the [compatibility matrix](docs/COMPATIBILITY.md).
 
 ## Is this what you are looking for?
 
-InputSplit is for you if you have run into one of these on Windows:
+PadLane is for you if you have run into one of these on Windows:
 
 - **The game pauses when I Alt+Tab** or click on another monitor, and I want it to keep running.
 - **The controller stops working when the game window is not focused**, so nobody can play
@@ -45,7 +45,7 @@ One computer, two people:
 
 Normally the game pauses, mutes or stops reading the controller as soon as person A clicks
 somewhere else — and a game that thinks it is focused reacts to person A's typing.
-InputSplit fixes both, **inside the chosen game only**:
+PadLane fixes both, **inside the chosen game only**:
 
 | | |
 |---|---|
@@ -75,13 +75,13 @@ Once a game has a profile, it gets even simpler:
   borderless games). The latency is measured inside the PC, from the game reading a new
   button press to it handing over the frame; the controller, cable and TV add their own delay
   on top, which software cannot measure.
-- **Tray:** closing the window keeps InputSplit in the tray, where you can start a profile,
+- **Tray:** closing the window keeps PadLane in the tray, where you can start a profile,
   stop isolation or quit. It can also **start with Windows**, hidden in the tray.
 - Windows **notifications** when isolation starts or ends.
-- **Updates:** InputSplit checks GitHub for new versions and installs them for you.
+- **Updates:** PadLane checks GitHub for new versions and installs them for you.
 - The game picker marks launchers, online games and games that worked (or not) the last time
   on this PC.
-- Each profile shows how long the game has been **played** with InputSplit.
+- Each profile shows how long the game has been **played** with PadLane.
 - **Backup:** Settings → Backup exports profiles, settings and play time to a file and imports
   them on another PC.
 - **Report a problem** (About or Settings) saves a diagnostics report and opens a GitHub issue
@@ -89,7 +89,7 @@ Once a game has a profile, it gets even simpler:
 - **Two players:** turn on Settings → Controllers → **Two players** to isolate two games at
   once, each locked to its own controller. The dashboard gets a tab per player, and each
   player's controller shortcut starts or stops their own game. For the **same game on both
-  screens**, press **Play** on its profile again: InputSplit starts a second copy for the other
+  screens**, press **Play** on its profile again: PadLane starts a second copy for the other
   player with a free controller and screen (if the game allows two copies).
 
 ### Controller problems it fixes
@@ -126,7 +126,7 @@ below applies only inside isolated games; the controller and other programs stay
 
 ## How it works (short version)
 
-InputSplit loads a small component (`InputSplitHook64.dll`, or `InputSplitHook32.dll` for
+PadLane loads a small component (`InputSplitHook64.dll`, or `InputSplitHook32.dll` for
 32-bit games) into the game you choose. Inside the game it:
 
 1. swallows the "you lost focus" window messages,
@@ -139,13 +139,13 @@ InputSplit loads a small component (`InputSplitHook64.dll`, or `InputSplitHook32
 Nothing outside the game is changed: no global keyboard hooks, no input locking, no display
 reconfiguration, no administrator rights. Everything is undone when you press **Stop**.
 
-**Safety net:** if InputSplit crashes, is killed, or you press **Ctrl+Alt+Shift+Q**, the
+**Safety net:** if PadLane crashes, is killed, or you press **Ctrl+Alt+Shift+Q**, the
 component inside the game switches itself off immediately and the game behaves normally
 again. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-fail-safe-chain-the-most-important-design-property).
 
 ## Use responsibly
 
-Loading code into another program is also how some cheats work. InputSplit:
+Loading code into another program is also how some cheats work. PadLane:
 
 - **refuses** games protected by anti-cheat systems (Easy Anti-Cheat, BattlEye, Vanguard,
   FACEIT, nProtect, XIGNCODE, …) and games known to ban for it (Counter-Strike 2, Dota 2,
@@ -155,18 +155,18 @@ Loading code into another program is also how some cheats work. InputSplit:
 - works reliably only in **single-player / offline** games.
 
 You can turn anti-cheat protection off in **Settings → Safety** if you want to decide for
-yourself. InputSplit then shows a warning when you switch it off, and again before every start
+yourself. PadLane then shows a warning when you switch it off, and again before every start
 of an online game or a game with anti-cheat. Read it carefully: **the game can ban your
 account, sometimes days later and permanently**, and some anti-cheats stop the game from
-starting or close it anyway. Nothing about how InputSplit works changes, so the anti-cheat sees
+starting or close it anyway. Nothing about how PadLane works changes, so the anti-cheat sees
 exactly what it would see with the protection on. You take that risk yourself.
 
-Because it loads code into a game, InputSplit may be flagged by antivirus software until
+Because it loads code into a game, PadLane may be flagged by antivirus software until
 releases are code-signed.
 
 ## Privacy
 
-InputSplit has no accounts, ads, analytics or telemetry. The only network requests it makes are
+PadLane has no accounts, ads, analytics or telemetry. The only network requests it makes are
 update checks and downloads from GitHub (`api.github.com` and the release files on
 `github.com`); turn them off in **Settings → Updates**. **Report a problem** saves a report on
 your PC and opens a GitHub issue page in your browser; nothing is sent until you submit that
@@ -175,32 +175,32 @@ issue yourself.
 ## Known limitations
 
 - Games that read controllers only through **Windows.Gaming.Input** or **GameInput** (default
-  focus policy) do not get controller input in the background — InputSplit detects this and
+  focus policy) do not get controller input in the background — PadLane detects this and
   shows *Limited support*.
 - **Exclusive fullscreen** cannot stay active without focus — use *Borderless Windowed*.
 - **Steam Input** may turn the controller into a mouse while the game is in the background —
   disable Steam Input for that game.
-- Games running as administrator need InputSplit to run as administrator too.
+- Games running as administrator need PadLane to run as administrator too.
 - 32-bit games and DirectInput or HID (Raw Input) controllers are newer and have been tried on
   fewer games than XInput controllers in 64-bit games (see the [roadmap](docs/ROADMAP.md)).
-- Windows has one keyboard focus; InputSplit makes the game not *need* it, it cannot create a
+- Windows has one keyboard focus; PadLane makes the game not *need* it, it cannot create a
   second one.
 - **Controller as keyboard** works in games that read keys from window messages or key-state
   queries, not in games that read the keyboard through Raw Input or DirectInput.
-- A **second copy of the same game** starts only if the game allows it; InputSplit does not
+- A **second copy of the same game** starts only if the game allows it; PadLane does not
   change the game to make it.
 
 ## Install
 
-Download `InputSplit.exe` from the
-[latest release](https://github.com/narkotrxll/InputSplit/releases/latest) and run it. No
-administrator rights are needed. After that InputSplit keeps itself up to date: it downloads
+Download `PadLane.exe` from the
+[latest release](https://github.com/narkotrxll/PadLane/releases/latest) and run it. No
+administrator rights are needed. After that PadLane keeps itself up to date: it downloads
 new versions in the background and installs them when you restart it (Settings → Updates).
 
 With [Scoop](https://scoop.sh):
 
 ```powershell
-scoop bucket add inputsplit https://github.com/narkotrxll/InputSplit
+scoop bucket add inputsplit https://github.com/narkotrxll/PadLane
 scoop install inputsplit/inputsplit
 ```
 
@@ -252,7 +252,7 @@ docs/         research, architecture, roadmap, test plan, compatibility matrix
 
 ## Credits
 
-InputSplit stands on the shoulders of
+PadLane stands on the shoulders of
 [NoFocusLoss](https://github.com/araghon007/NoFocusLoss) (focus-loss technique, public domain)
 and [ProtoInput](https://github.com/Ilyaki/ProtoInput) (input redirection techniques, MIT),
 and uses [MinHook](https://github.com/TsudaKageyu/minhook) and
@@ -261,7 +261,7 @@ and uses [MinHook](https://github.com/TsudaKageyu/minhook) and
 
 ## Support
 
-InputSplit is free. If it saves your evenings on the couch, you can
+PadLane is free. If it saves your evenings on the couch, you can
 [support the author on Donatello ❤](https://donatello.to/Narkotroll). Cards from most countries work. There is also a
 **Support the author** button in the app's sidebar.
 

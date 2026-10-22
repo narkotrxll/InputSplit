@@ -1,5 +1,5 @@
 /**
- * What InputSplit knows about a game before it is started: the built-in list (launchers,
+ * What PadLane knows about a game before it is started: the built-in list (launchers,
  * online games) and how it went the last time on this PC.
  */
 import { defineStore } from 'pinia'

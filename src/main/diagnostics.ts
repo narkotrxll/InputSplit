@@ -69,7 +69,7 @@ export function issueUrl(
   const sessions = sources.views.map(sessionLine).filter((line) => line !== null)
   const game = sources.views.find((view) => view.target !== null)?.target?.exeName
   const system = [
-    `InputSplit ${sources.appVersion}`,
+    `PadLane ${sources.appVersion}`,
     backend.windowsBuild ? `Windows build ${backend.windowsBuild}` : null,
     backend.helperVersion ? `helper ${backend.helperVersion}` : `helper: ${backend.status}`,
     backend.simulated ? 'simulated backend' : null,

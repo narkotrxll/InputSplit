@@ -111,7 +111,7 @@ export const ControllerSchema = z.object({
    * also read the physical pad see it twice. Filled in by the main process.
    */
   doubled: z.boolean().optional(),
-  /** A PlayStation or Switch controller that InputSplit shows to isolated games here. */
+  /** A PlayStation or Switch controller that PadLane shows to isolated games here. */
   bridged: z.boolean().optional(),
 })
 export type Controller = z.infer<typeof ControllerSchema>
@@ -518,7 +518,7 @@ export const CompatHistorySchema = z.record(z.string().max(260), CompatRecordSch
 export type CompatHistory = z.infer<typeof CompatHistorySchema>
 
 // ---------------------------------------------------------------------------------------
-// Automation (profiles started by InputSplit itself) and updates
+// Automation (profiles started by PadLane itself) and updates
 
 export const AutomationStateSchema = z.object({
   /** `launching`: the game is being started; `waiting`: waiting for its window. */
@@ -537,7 +537,7 @@ export const UpdateStateSchema = z.object({
     'upToDate',
     'available',
     'downloading',
-    /** Downloaded and verified; installs when InputSplit restarts or quits. */
+    /** Downloaded and verified; installs when PadLane restarts or quits. */
     'ready',
     'installing',
     'error',

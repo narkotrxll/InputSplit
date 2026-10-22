@@ -1,7 +1,7 @@
 /**
- * Windows notifications for what happens while InputSplit is in the background: isolation
+ * Windows notifications for what happens while PadLane is in the background: isolation
  * started or ended (the game is often on another screen, started by a profile or by the
- * controller shortcut), and new versions. Nothing is shown while the InputSplit window has
+ * controller shortcut), and new versions. Nothing is shown while the PadLane window has
  * focus: the dashboard already says it.
  */
 import { Notification, nativeImage } from 'electron'
@@ -12,7 +12,7 @@ import { iconPath } from './paths'
 export interface NotifierOptions {
   texts: () => MainTexts
   enabled: () => boolean
-  /** True while the user is looking at InputSplit itself. */
+  /** True while the user is looking at PadLane itself. */
   windowFocused: () => boolean
   onClick: () => void
 }
@@ -72,7 +72,7 @@ export class Notifier {
 
 function gameName(view: IsolationView): string {
   const target = view.target
-  if (target === null) return 'InputSplit'
+  if (target === null) return 'PadLane'
   const title = target.title.trim()
   return title.length > 0 && title.length <= 60 ? title : target.exeName.replace(/\.exe$/i, '')
 }

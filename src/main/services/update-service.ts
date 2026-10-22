@@ -1,10 +1,10 @@
 /**
  * Updates from GitHub Releases (the release workflow publishes every version there as
- * `InputSplit.exe` with its `.sha256`).
+ * `PadLane.exe` with its `.sha256`).
  *
  * In the installed app a check that finds a newer version downloads its installer in the
  * background and verifies its SHA-256 checksum; the state is then `ready`. Nothing is
- * installed until InputSplit restarts: "Restart and update" quits, runs the installer
+ * installed until PadLane restarts: "Restart and update" quits, runs the installer
  * silently and starts the new version, and a plain quit installs it on the way out.
  */
 import { createHash } from 'node:crypto'
@@ -18,14 +18,17 @@ import { AppException } from '@shared/errors'
 import { Emitter } from '../util/emitter'
 import type { Logger } from './logger'
 
-export const RELEASES_API = 'https://api.github.com/repos/narkotrxll/InputSplit/releases/latest'
+export const RELEASES_API = 'https://api.github.com/repos/narkotrxll/PadLane/releases/latest'
 /** Where users download a version by hand when the check cannot reach GitHub's releases. */
-export const RELEASES_PAGE = 'https://github.com/narkotrxll/InputSplit/releases/latest'
+export const RELEASES_PAGE = 'https://github.com/narkotrxll/PadLane/releases/latest'
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000
 const FIRST_CHECK_DELAY_MS = 15_000
 
-/** `InputSplit.exe`; releases up to 0.1.4 called it `InputSplit-Setup-<version>.exe`. */
-const INSTALLER_ASSET = /^InputSplit(-Setup-[\w.-]+)?\.exe$/i
+/**
+ * `PadLane.exe`. Before the rename it was `InputSplit.exe`, and releases up to 0.1.4 called it
+ * `InputSplit-Setup-<version>.exe`.
+ */
+const INSTALLER_ASSET = /^(PadLane|InputSplit(-Setup-[\w.-]+)?)\.exe$/i
 
 const ReleaseSchema = z.object({
   tag_name: z.string(),
@@ -104,7 +107,7 @@ export class UpdateService {
 
   constructor(private readonly options: UpdateServiceOptions) {
     this.fetch = options.fetch ?? globalThis.fetch
-    this.downloadDir = options.downloadDir ?? join(tmpdir(), 'InputSplit-update')
+    this.downloadDir = options.downloadDir ?? join(tmpdir(), 'PadLane-update')
     this.state = {
       status: 'idle',
       currentVersion: options.currentVersion,
@@ -148,7 +151,7 @@ export class UpdateService {
     this.set({ ...this.state, status: 'checking' })
     try {
       const response = await this.fetch(RELEASES_API, {
-        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'InputSplit' },
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'PadLane' },
       })
       if (!response.ok) {
         // 404: no published release, or the repository is not public. Either way nothing

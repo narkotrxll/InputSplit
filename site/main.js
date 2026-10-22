@@ -1,4 +1,4 @@
-// InputSplit website: animated background, scroll effects, screenshot viewer and the FPS demo.
+// PadLane website: animated background, scroll effects, screenshot viewer and the FPS demo.
 // No trackers, no network requests.
 ;(() => {
   document.documentElement.classList.add('js')

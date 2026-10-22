@@ -1,4 +1,4 @@
-/** How long each game was played with InputSplit (recorded in the main process). */
+/** How long each game was played with PadLane (recorded in the main process). */
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { Playtime, PlaytimeRecord } from '@shared/domain'

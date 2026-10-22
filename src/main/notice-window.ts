@@ -54,7 +54,7 @@ export class NoticeWindows {
       focusable: false,
       skipTaskbar: true,
       alwaysOnTop: true,
-      title: 'InputSplit',
+      title: 'PadLane',
       webPreferences: { contextIsolation: true, sandbox: true, javascript: false, devTools: false },
     })
     window.setIgnoreMouseEvents(true)

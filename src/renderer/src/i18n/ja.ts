@@ -2,7 +2,7 @@ import type { Messages } from './en'
 
 export const ja: Messages = {
   app: {
-    name: 'InputSplit',
+    name: 'PadLane',
     tagline: '誰かが作業を続けている間に、テレビでゲームを。',
   },
   nav: {
@@ -29,12 +29,12 @@ export const ja: Messages = {
       isolatingChecking: 'ゲームを確認しています…',
       isolatingStarting: 'ゲームに接続しています…',
       isolatingStopping: 'ゲームを元に戻しています…',
-      isolatingBackend: 'InputSplit サービスを起動しています…',
+      isolatingBackend: 'PadLane サービスを起動しています…',
       active:
         '他の場所でキーボードとマウスを使っている間も、ゲームはコントローラーを使い続けます。',
       limited: '分離は動作中ですが、このゲームでは一部の保護機能を使用できません。',
       error: '分離を開始できませんでした。',
-      backendError: 'InputSplit サービスを利用できません。',
+      backendError: 'PadLane サービスを利用できません。',
       disconnected: '分離は動作中ですが、選択したコントローラーが接続されていません。',
     },
   },
@@ -48,15 +48,15 @@ export const ja: Messages = {
     simulated: 'シミュレーション環境（開発用ビルド）。実際のデバイスやゲームは使用されません。',
     reason: {
       unsupportedPlatform:
-        'InputSplit は Windows 10 と 11 専用です。このインターフェースは開発用に表示されています。',
+        'PadLane は Windows 10 と 11 専用です。このインターフェースは開発用に表示されています。',
       helperMissing:
-        'ネイティブヘルパーが見つかりません。InputSplit を再インストールしてください（開発者の方：先にネイティブ部分をビルドしてください）。',
+        'ネイティブヘルパーが見つかりません。PadLane を再インストールしてください（開発者の方：先にネイティブ部分をビルドしてください）。',
       hookMissing:
-        'ヘルパーと同じ場所に InputSplitHook64.dll がありません。InputSplit を再インストールしてください。',
+        'ヘルパーと同じ場所に InputSplitHook64.dll がありません。PadLane を再インストールしてください。',
       helperCrashLoop: 'ネイティブヘルパーが連続してクラッシュしました。',
       helperExited: 'ネイティブヘルパーが予期せず停止したため、再起動しています。',
       protocolMismatch:
-        'ネイティブヘルパーのバージョンが InputSplit と一致しません。InputSplit を再インストールしてください。',
+        'ネイティブヘルパーのバージョンが PadLane と一致しません。PadLane を再インストールしてください。',
       helperStartFailed: 'ネイティブヘルパーが正しく起動しませんでした。',
       stopped: 'ネイティブヘルパーは停止しました。',
     },
@@ -111,7 +111,7 @@ export const ja: Messages = {
     gameGone: 'このウィンドウはもう開いていません',
     protections: '保護機能',
     protectionsHint:
-      'InputSplit がゲーム内で変更する内容です。確認できた保護機能だけが有効と表示されます。',
+      'PadLane がゲーム内で変更する内容です。確認できた保護機能だけが有効と表示されます。',
     liveDiagnostics: 'ライブ診断',
     openDiagnostics: '診断を開く',
     uptime: '実行時間 {time}',
@@ -121,7 +121,7 @@ export const ja: Messages = {
     limitations: 'このゲームの既知の制限',
     reasonCannotStart: {
       noTarget: '先にゲームを選んでください。',
-      backend: 'InputSplit サービスが動作していません。',
+      backend: 'PadLane サービスが動作していません。',
       blocked: 'このゲームは分離できません。',
       checking: 'ゲームを確認しています…',
       noFeatures: '保護機能を 1 つ以上オンにしてください。',
@@ -134,9 +134,9 @@ export const ja: Messages = {
       processExited: 'ゲームが終了したため、分離も終了しました。',
       hookDisconnected: 'ゲームとの接続が切れました。ゲームは元に戻りました。',
       emergencyStop: '緊急停止ショートカットで停止しました。ゲームは元に戻りました。',
-      helperShutdown: 'InputSplit サービスが停止したため、分離は終了しました。',
+      helperShutdown: 'PadLane サービスが停止したため、分離は終了しました。',
       helperCrashed:
-        'InputSplit サービスが予期せず停止しました。安全機能によりゲームは元に戻りました。',
+        'PadLane サービスが予期せず停止しました。安全機能によりゲームは元に戻りました。',
       error: 'エラーのため分離は終了しました。',
     },
     counters: {
@@ -191,7 +191,7 @@ export const ja: Messages = {
       off: 'オフ',
     },
     reason: {
-      hookFailed: 'InputSplit はゲーム内でこの保護機能を適用できませんでした。',
+      hookFailed: 'PadLane はゲーム内でこの保護機能を適用できませんでした。',
       waitingForReads: 'ゲーム内でスティックを動かすか、ボタンを押してください。',
       usesWindowsGamingInput:
         'このゲームは Windows.Gaming.Input でコントローラーを読み取ります。これはフォーカスのあるウィンドウでしか動作しません。',
@@ -223,45 +223,45 @@ export const ja: Messages = {
       'このゲームはアンチチートを使用しています。保護がオフのため、開始前に BAN のリスクを受け入れるか確認します。',
   },
   errors: {
-    invalidBackup: 'このファイルは InputSplit のバックアップではありません。',
+    invalidBackup: 'このファイルは PadLane のバックアップではありません。',
     title: '問題が発生しました',
     processNotFound:
       'ゲームは実行されていません。もう一度起動して、そのウィンドウを選んでください。',
-    selfProcess: 'InputSplit は自分自身を分離できません。',
+    selfProcess: 'PadLane は自分自身を分離できません。',
     elevated:
-      'ゲームが管理者として実行されています。ゲームを通常どおり起動するか、InputSplit を管理者として実行してください。',
+      'ゲームが管理者として実行されています。ゲームを通常どおり起動するか、PadLane を管理者として実行してください。',
     accessDenied:
-      'Windows により InputSplit からこのプログラムへのアクセスが拒否されました。保護されている可能性があります。',
+      'Windows により PadLane からこのプログラムへのアクセスが拒否されました。保護されている可能性があります。',
     systemProcess:
-      'これは Windows の一部です。InputSplit がシステムプログラムを変更することはありません。',
-    appContainer: 'これはサンドボックス化された Store アプリです。InputSplit では扱えません。',
+      'これは Windows の一部です。PadLane がシステムプログラムを変更することはありません。',
+    appContainer: 'これはサンドボックス化された Store アプリです。PadLane では扱えません。',
     unsupportedArchitecture:
-      'このゲームは ARM プロセッサー向けです。InputSplit は Intel と AMD プロセッサー向けの 64 ビットおよび 32 ビットのゲームに対応しています。',
+      'このゲームは ARM プロセッサー向けです。PadLane は Intel と AMD プロセッサー向けの 64 ビットおよび 32 ビットのゲームに対応しています。',
     antiCheat:
-      'このゲームはチート対策システムで保護されています。保護されたゲームを変更するとアカウントが BAN される可能性があるため、InputSplit は拒否します。アンチチート保護は自己責任で設定からオフにできます。',
-    hookMissing: 'InputSplit の一部が見つかりません。アプリを再インストールしてください。',
-    hookInvalid: 'InputSplit の一部が破損しています。アプリを再インストールしてください。',
+      'このゲームはチート対策システムで保護されています。保護されたゲームを変更するとアカウントが BAN される可能性があるため、PadLane は拒否します。アンチチート保護は自己責任で設定からオフにできます。',
+    hookMissing: 'PadLane の一部が見つかりません。アプリを再インストールしてください。',
+    hookInvalid: 'PadLane の一部が破損しています。アプリを再インストールしてください。',
     hookOutdated:
-      'ゲームに古いバージョンの InputSplit が読み込まれたままです。ゲームを再起動してください。',
+      'ゲームに古いバージョンの PadLane が読み込まれたままです。ゲームを再起動してください。',
     hookTimeout:
       'ゲームが時間内に応答しませんでした。ゲームの読み込みが終わってから再試行してください。',
     hookDisconnected: 'ゲームとの接続が切れました。',
     injectionFailed:
-      'InputSplit はゲームに接続できませんでした。ウイルス対策ソフトにブロックされた可能性があります。',
-    injectionTimeout: 'InputSplit の接続中にゲームが応答しませんでした。',
-    attachFailed: 'InputSplit はゲーム内で起動できませんでした。',
-    pipeFailed: 'InputSplit はゲームとの接続を開けませんでした。',
-    processExited: 'InputSplit の起動中にゲームが終了しました。',
+      'PadLane はゲームに接続できませんでした。ウイルス対策ソフトにブロックされた可能性があります。',
+    injectionTimeout: 'PadLane の接続中にゲームが応答しませんでした。',
+    attachFailed: 'PadLane はゲーム内で起動できませんでした。',
+    pipeFailed: 'PadLane はゲームとの接続を開けませんでした。',
+    processExited: 'PadLane の起動中にゲームが終了しました。',
     alreadyIsolated: 'このゲームはすでに分離されています。',
     riskDeclined: 'BAN のリスクが受け入れられなかったため、分離を中止しました。',
     alreadyRunning: '分離はすでに実行中です。先に停止してください。',
     targetChanged: '選択したゲームが再起動されました。もう一度ウィンドウを選んでください。',
-    backendUnavailable: 'InputSplit サービスが動作していません。',
-    helperTimeout: 'InputSplit サービスが時間内に応答しませんでした。',
-    helperExited: 'InputSplit サービスが停止しました。',
-    helperCrashed: 'InputSplit サービスが予期せず停止しました。ゲームは元に戻りました。',
+    backendUnavailable: 'PadLane サービスが動作していません。',
+    helperTimeout: 'PadLane サービスが時間内に応答しませんでした。',
+    helperExited: 'PadLane サービスが停止しました。',
+    helperCrashed: 'PadLane サービスが予期せず停止しました。ゲームは元に戻りました。',
     protocolMismatch:
-      'InputSplit のコンポーネントが一致しません。アプリを再インストールしてください。',
+      'PadLane のコンポーネントが一致しません。アプリを再インストールしてください。',
     noFeatures: '保護機能を 1 つ以上オンにしてください。',
     invalidExecutable: '有効な .exe ファイルを選んでください。',
     profileNameTaken: '同じ名前のプロファイルがすでにあります。',
@@ -357,7 +357,7 @@ export const ja: Messages = {
     bridge: {
       title: 'PlayStation と Switch のコントローラーを Xbox コントローラーとして使う',
       hint: 'DualShock 4、DualSense、Switch Pro が、分離中のゲームには空きスロットの Xbox コントローラーとして見えます。ドライバーは不要です。振動は USB 接続で動作します。これらのコントローラーを認識しないゲームで有効にしてください。すでに対応しているゲームでは二重に反応することがあります。',
-      badge: 'InputSplit 経由',
+      badge: 'PadLane 経由',
     },
     rate: {
       measure: 'ポーリングレートを測定',
@@ -488,10 +488,10 @@ export const ja: Messages = {
   },
   settings: {
     title: '設定',
-    subtitle: 'InputSplit の既定値と動作。',
+    subtitle: 'PadLane の既定値と動作。',
     general: '全般',
     closeToTray: 'ウィンドウを閉じてもトレイで実行を続ける',
-    closeToTrayHint: '分離は続きます。トレイアイコンから InputSplit を再度開けます。',
+    closeToTrayHint: '分離は続きます。トレイアイコンから PadLane を再度開けます。',
     startMinimized: 'トレイに隠した状態で起動',
     theme: '外観',
     themeDark: 'ダーク',
@@ -515,18 +515,18 @@ export const ja: Messages = {
     emergencyHotkeyHint: 'このウィンドウが固まっていても、すべての分離をすぐに停止します。',
     antiCheatProtection: 'アンチチート保護',
     antiCheatProtectionHint:
-      'InputSplit が原因でアカウントが BAN されないよう、アンチチートのあるゲームを拒否します。推奨。',
+      'PadLane が原因でアカウントが BAN されないよう、アンチチートのあるゲームを拒否します。推奨。',
     antiCheatOff:
       'オフ。BAN のリスクはご自身の責任です。オンラインまたはアンチチートのあるゲームの前に毎回警告します。',
     antiCheatDialogTitle: 'アンチチート保護をオフにしますか？',
     antiCheatDialogBody:
-      'InputSplit はアンチチートのあるゲームを拒否しなくなります。一部のチートと同じ方法でゲームに自身のコードを読み込み、それをアンチチートから隠すことはしません。',
+      'PadLane はアンチチートのあるゲームを拒否しなくなります。一部のチートと同じ方法でゲームに自身のコードを読み込み、それをアンチチートから隠すことはしません。',
     antiCheatDialogBan:
       'そのためゲームがアカウントを BAN することがあり、数日後に永久 BAN になる場合もあります。',
     antiCheatDialogBlock:
       'アンチチートによっては、それでもゲームの起動を妨げたり、ゲームを終了させたりします。',
     antiCheatDialogAsk:
-      'オンラインまたはアンチチートのあるゲームの前に、InputSplit は毎回あらためて警告します。',
+      'オンラインまたはアンチチートのあるゲームの前に、PadLane は毎回あらためて警告します。',
     antiCheatDialogConfirm: 'オフにする（リスクを受け入れる）',
     hotkeyRegistered: '登録済み',
     hotkeyNotRegistered: '未登録：他のアプリがこのショートカットを使っている可能性があります',
@@ -542,7 +542,7 @@ export const ja: Messages = {
   about: {
     title: 'アプリ情報',
     description:
-      'InputSplit を使えば、1 台の Windows PC を 2 人で同時に使えます。1 人はキーボードとマウスで作業を続け、もう 1 人はコントローラーでテレビに映したゲームを遊べます。',
+      'PadLane を使えば、1 台の Windows PC を 2 人で同時に使えます。1 人はキーボードとマウスで作業を続け、もう 1 人はコントローラーでテレビに映したゲームを遊べます。',
     version: 'バージョン {version}',
     license: 'MIT ライセンスの無料オープンソースソフトウェアです。',
     repository: 'ソースコード',
@@ -558,16 +558,16 @@ export const ja: Messages = {
     },
     howItWorks: '仕組み',
     howItWorksBody:
-      'InputSplit は選んだゲームに小さなコンポーネントを読み込みます。ゲーム内でフォーカスの変化を隠し、コントローラーを有効なまま保ち、キーボードとマウスをブロックします。ゲームの外は何も変更せず、停止するとすべて元に戻ります。',
+      'PadLane は選んだゲームに小さなコンポーネントを読み込みます。ゲーム内でフォーカスの変化を隠し、コントローラーを有効なまま保ち、キーボードとマウスをブロックします。ゲームの外は何も変更せず、停止するとすべて元に戻ります。',
     risk: '責任を持ってご利用ください',
     riskBody:
-      '他のプログラムにコードを読み込むのは、一部のチートと同じ手法です。InputSplit は既定でチート対策のあるゲームを拒否しますが、目に見える保護のないオンラインゲームでも禁止されている場合があります。シングルプレイまたはオフラインのゲームで使用してください。',
+      '他のプログラムにコードを読み込むのは、一部のチートと同じ手法です。PadLane は既定でチート対策のあるゲームを拒否しますが、目に見える保護のないオンラインゲームでも禁止されている場合があります。シングルプレイまたはオフラインのゲームで使用してください。',
     technical: '技術情報',
   },
   onboarding: {
     step: 'ステップ {n}/{total}',
     welcome: {
-      title: 'InputSplit へようこそ',
+      title: 'PadLane へようこそ',
       body: '1 台の PC を 2 人で共有します。1 人はキーボードとマウスで作業し、もう 1 人はコントローラーで遊びます。',
       point1: 'ゲームのウィンドウとコントローラーを選びます。',
       point2: '「分離を開始」を押します。',
@@ -576,9 +576,9 @@ export const ja: Messages = {
     },
     risks: {
       title: '始める前に',
-      body: 'ゲームをバックグラウンドで動かし続けるため、InputSplit はゲームに小さなコンポーネントを読み込みます。',
+      body: 'ゲームをバックグラウンドで動かし続けるため、PadLane はゲームに小さなコンポーネントを読み込みます。',
       point1: 'アカウントを守るため、チート対策のあるゲームは既定で拒否されます。',
-      point2: 'InputSplit はシングルプレイやオフラインのゲームで使ってください。',
+      point2: 'PadLane はシングルプレイやオフラインのゲームで使ってください。',
       point3: '一部のウイルス対策ソフトがこの手法について警告する場合があります。',
       point4: 'Ctrl+Alt+Shift+Q を押せば、いつでもすべてを停止できます。',
       acknowledge: '理解しました',
@@ -611,7 +611,7 @@ export const ja: Messages = {
       'ログにはプログラム名と技術的なイベントだけが含まれ、入力した内容は記録されません。ログはこのパソコン内に保存されます。',
   },
   tray: {
-    hint: 'InputSplit はトレイで実行を続けます。',
+    hint: 'PadLane はトレイで実行を続けます。',
   },
   shortcuts: {
     emergency: '緊急停止',
@@ -620,7 +620,7 @@ export const ja: Messages = {
     play: 'プレイ',
     playHint: '必要に応じてゲームを起動し、ウィンドウが表示されたらすぐに分離します。',
     autoStart: 'このゲームが起動したら自動で分離を開始',
-    autoStartHint: 'InputSplit の実行中（トレイに隠れている間も）に動作します。',
+    autoStartHint: 'PadLane の実行中（トレイに隠れている間も）に動作します。',
     autoStartBadge: '自動',
     launching: '{name} を起動しています…',
     waiting: '{name} のウィンドウを待っています…',
@@ -647,13 +647,13 @@ export const ja: Messages = {
     launchAtLogin: 'Windows と同時に起動',
     launchAtLoginHint: 'トレイに隠れた状態で起動するので、自動プロファイルがいつでも使えます。',
     notifications: 'Windows の通知',
-    notificationsHint: 'InputSplit がバックグラウンドにあるときに、分離の開始と終了を知らせます。',
+    notificationsHint: 'PadLane がバックグラウンドにあるときに、分離の開始と終了を知らせます。',
   },
   compat: {
     launcher:
       'これはゲームランチャーで、ゲーム本体ではありません。ランチャーからゲームを起動し、ゲームのウィンドウを選択してください。',
     online:
-      'オンラインゲームのようです。InputSplit はシングルプレイやオフラインのゲーム向けです。ここでは動作しない可能性があり、ゲームの規約で禁止されている場合もあります。',
+      'オンラインゲームのようです。PadLane はシングルプレイやオフラインのゲーム向けです。ここでは動作しない可能性があり、ゲームの規約で禁止されている場合もあります。',
     riskOff:
       'アンチチート保護がオフです。このゲームを分離する前に、BAN のリスクを受け入れるか確認します。',
     badgeLauncher: 'ランチャー',
@@ -665,7 +665,7 @@ export const ja: Messages = {
     lastTime: {
       works: '前回この PC では、このゲームですべて正常に動作しました。',
       limited: '前回この PC では、このゲームで一部の保護が動作しませんでした。',
-      failed: '前回この PC では、InputSplit をこのゲーム内で開始できませんでした。',
+      failed: '前回この PC では、PadLane をこのゲーム内で開始できませんでした。',
     },
     noReads: {
       title: 'ゲームがコントローラーを読み取っていないようです',
@@ -686,14 +686,14 @@ export const ja: Messages = {
     waiting: 'ボタンが押されるのを待っています…',
     works: '動作しました！このコントローラーをゲームに使います。',
     displayTitle: 'テレビを選択',
-    displayBody: 'InputSplit は分離の開始時にゲームをこの画面へ移動し、終了後に元へ戻せます。',
+    displayBody: 'PadLane は分離の開始時にゲームをこの画面へ移動し、終了後に元へ戻せます。',
     skip: 'スキップ',
   },
   updates: {
     title: 'アップデート',
     auto: '自動でアップデート',
     autoHint:
-      '数時間ごとに GitHub を確認し、新しいバージョンをバックグラウンドでダウンロードします。InputSplit の再起動時にインストールされます。',
+      '数時間ごとに GitHub を確認し、新しいバージョンをバックグラウンドでダウンロードします。PadLane の再起動時にインストールされます。',
     check: '今すぐ確認',
     checking: '確認しています…',
     upToDate: '最新バージョンです（{version}）。',
@@ -707,11 +707,11 @@ export const ja: Messages = {
     devBuild: 'これは開発版です。アップデートはインストール版のアプリでのみインストールできます。',
     sidebar: 'アップデートあり',
     ready: 'バージョン {version} をインストールする準備ができました',
-    readyHint: '次に InputSplit を終了したときにも自動でインストールされます。',
+    readyHint: '次に PadLane を終了したときにも自動でインストールされます。',
     restart: '再起動してアップデート',
     sidebarReady: '再起動してアップデート',
     errorUnreachable:
-      'GitHub が InputSplit のリリースを返しません。リポジトリが非公開か、まだリリースがありません。新しいバージョンを手動でダウンロードしてください。',
+      'GitHub が PadLane のリリースを返しません。リポジトリが非公開か、まだリリースがありません。新しいバージョンを手動でダウンロードしてください。',
     errorRateLimited: 'GitHub が一時的に確認を制限しています。しばらくしてからお試しください。',
     downloadManually: '手動でダウンロード',
     checkedAt: '{time} に確認済み',
@@ -727,7 +727,7 @@ export const ja: Messages = {
     noGame: 'ゲーム未選択',
     twoPlayers: '2人プレイ',
     sameGameHint:
-      '2人で同じゲーム：そのプロファイルの「プレイ」をもう一度押してください。InputSplit がもう1人のプレイヤー用に、空いているコントローラーと画面で2つ目のコピーを起動します（ゲームが2つの起動を許す場合）。',
+      '2人で同じゲーム：そのプロファイルの「プレイ」をもう一度押してください。PadLane がもう1人のプレイヤー用に、空いているコントローラーと画面で2つ目のコピーを起動します（ゲームが2つの起動を許す場合）。',
     twoPlayersHint:
       '2つのゲームを同時に、それぞれ専用のコントローラーで。ダッシュボードにプレイヤーごとのタブが表示されます。',
   },
@@ -740,19 +740,19 @@ export const ja: Messages = {
     all: 'すべて',
     emptyTitle: 'インストール済みのゲームが見つかりません',
     emptyHint:
-      'InputSplit は Steam、Epic Games、GOG Galaxy を探します。その他のゲームはプロファイルを作成し、「参照」で .exe を選んでください。',
+      'PadLane は Steam、Epic Games、GOG Galaxy を探します。その他のゲームはプロファイルを作成し、「参照」で .exe を選んでください。',
     noMatch: '検索に一致するゲームはありません。',
     hasProfile: 'プロファイルあり',
     rescan: '再検索',
     exeHint:
-      'ゲームファイルは InputSplit が自動で選びました。ゲームが見つからない、または起動しない場合は「参照」で正しい .exe を選んでください。',
+      'ゲームファイルは PadLane が自動で選びました。ゲームが見つからない、または起動しない場合は「参照」で正しい .exe を選んでください。',
   },
   report: {
     button: '問題を報告',
     title: '問題を報告',
-    body: 'InputSplit がダウンロード フォルダーにレポートを保存し、詳細を入力済みの新しい Issue を GitHub で開きます。そこで何が起きたかを書き、レポート ファイルを添付してください。',
+    body: 'PadLane がダウンロード フォルダーにレポートを保存し、詳細を入力済みの新しい Issue を GitHub で開きます。そこで何が起きたかを書き、レポート ファイルを添付してください。',
     contents:
-      'レポートにはアプリのバージョン、InputSplit の設定、ログ、ゲームの .exe 名が含まれます。ウィンドウのタイトルやあなたのファイルは含まれません。',
+      'レポートにはアプリのバージョン、PadLane の設定、ログ、ゲームの .exe 名が含まれます。ウィンドウのタイトルやあなたのファイルは含まれません。',
     account: '送信には無料の GitHub アカウントが必要です。',
     create: 'レポートを作成',
     done: 'レポートを保存しました',

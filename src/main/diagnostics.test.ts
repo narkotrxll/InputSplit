@@ -36,7 +36,7 @@ describe('problem reports', () => {
     expect(url.searchParams.get('title')).toBe('Problem with Celeste.exe')
     const body = url.searchParams.get('body')!
     expect(body).toContain('### What?')
-    expect(body).toContain('InputSplit 1.2.3 · Windows build 26100 · helper 0.1.0')
+    expect(body).toContain('PadLane 1.2.3 · Windows build 26100 · helper 0.1.0')
     expect(body).toContain('`Celeste.exe` · ended · ended: processExited · APIs: xinput')
     expect(body).toContain('Attach `report.txt`.')
     expect(body).not.toContain('Secret')

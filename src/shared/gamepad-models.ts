@@ -52,7 +52,7 @@ export function resolveModels(
   bridged: BridgedPad[] = [],
 ): Controller[] {
   // Physical pads XInput cannot see directly: the ones a translator stands in for. Pads
-  // InputSplit's own bridge holds are shown in their slot instead.
+  // PadLane's own bridge holds are shown in their slot instead.
   const unbridged = [...hidGamepads]
   for (const pad of bridged) {
     const i = unbridged.findIndex(

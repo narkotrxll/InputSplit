@@ -1,4 +1,4 @@
-# Testing InputSplit on a real Windows PC
+# Testing PadLane on a real Windows PC
 
 The hardest requirement — a game keeps receiving its controller while somebody else uses the
 keyboard and mouse — can only be proven on real Windows with a real controller. This file is
@@ -49,21 +49,21 @@ second to `%TEMP%\InputSplitProbe.log`; how to read it and a summary script:
 
 ### E1 — Does Windows deliver XInput to a background window at all?
 
-No InputSplit involved. This answers the open question from `RESEARCH.md` §4.
+No PadLane involved. This answers the open question from `RESEARCH.md` §4.
 
 1. Run `InputSplitProbe.exe --always-poll`.
 2. Click into another window (e.g. Notepad) on another monitor.
 3. Move the left stick for ~10 seconds.
 4. **Record** `packets seen … while really in background`.
    - grows → XInput works in background on this Windows build (expected).
-   - stays 0 → XInput is focus-gated here; InputSplit's focus spoofing becomes essential.
+   - stays 0 → XInput is focus-gated here; PadLane's focus spoofing becomes essential.
 
-### E2 — Focus loss without InputSplit (baseline)
+### E2 — Focus loss without PadLane (baseline)
 
 1. Run `InputSplitProbe.exe` (no flags). Click another window.
 2. Expected: red "PAUSED", `WM_ACTIVATEAPP(FALSE)` ≥ 1, packets stop growing.
 
-### E3 — Focus loss with InputSplit
+### E3 — Focus loss with PadLane
 
 1. Run `InputSplitProbe.exe` and press `R` in it to reset the counters (once isolation is
    active the Probe cannot see the keyboard, so reset *before* starting).
@@ -122,7 +122,7 @@ to isolate it. **Pass:** refused with "Protected by Easy Anti-Cheat", nothing in
 
 Needs a controller that DirectInput sees (any gamepad; Xbox controllers show up too).
 
-1. Without InputSplit: run the Probe, click another window, move the stick.
+1. Without PadLane: run the Probe, click another window, move the stick.
    Expected: `DirectInput … lost` grows, `state changes … in background` stays 0.
 2. With isolation: same steps. **Pass:** `state changes … while really in background` keeps
    growing, and the Dashboard shows the controller as read. Keyboard/mouse counters stay 0.
@@ -134,7 +134,7 @@ Needs a controller that DirectInput sees (any gamepad; Xbox controllers show up 
 Needs a DualShock/DualSense or a generic USB gamepad (Xbox controllers usually do not send
 Raw Input HID records). The Probe registers them without `RIDEV_INPUTSINK`, like most games.
 
-1. Without InputSplit: Probe in background, move the stick → `Raw Input HID … in background`
+1. Without PadLane: Probe in background, move the stick → `Raw Input HID … in background`
    stays 0.
 2. With isolation: **Pass:** it keeps growing. After Stop it stays 0 again in background.
 
@@ -166,9 +166,9 @@ Suggested first set (single-player, no anti-cheat, different input stacks):
 | Hold **LB + RB + View** 2 s | Starts the most recent profile whose game is open (one long vibration); again stops it (two short). With nothing to start: three short vibrations and a notification. |
 | Isolated game (borderless or windowed), hold **LB + RB + Menu** 1 s | A small readout appears in the top-left corner of the game's screen only (one long vibration): FPS close to what the game or Steam's FPS counter shows, frame time, "Input → frame" after pressing a button, and the screen's refresh rate. The game keeps running and keeps the controller; the desktop keeps keyboard focus. Held again: it disappears (two short vibrations). With no game isolated: three short vibrations. |
 | FPS readout with a Direct3D 9, Direct3D 11/12, OpenGL and Vulkan game | FPS shows for each; "Not available in this game" only when the game's renderer could not be hooked (some Vulkan games). The hook log (Diagnostics) names what was hooked: "Frame counter hooked: 0x…". |
-| Settings → **Start with Windows**, sign out and in | InputSplit starts hidden in the tray. |
-| Notifications | With the InputSplit window in the background, starting/stopping/closing the game shows a Windows notification. None while the window has focus. |
-| Settings → **Check now** | "You have the latest version" or the new version with **Download and install**; the installer starts and InputSplit quits. |
+| Settings → **Start with Windows**, sign out and in | PadLane starts hidden in the tray. |
+| Notifications | With the PadLane window in the background, starting/stopping/closing the game shows a Windows notification. None while the window has focus. |
+| Settings → **Check now** | "You have the latest version" or the new version with **Download and install**; the installer starts and PadLane quits. |
 | Onboarding (Settings → Show the welcome guide) | The controller step turns green after a button press; the screen step preselects the TV. |
 | Isolation with a TV/monitor that has speakers (HDMI or DisplayPort) | Only the game's sound plays on the TV (the dashboard shows "Game sound: …"); other apps stay on the usual speakers. Windows → Settings → Sound → Volume mixer lists the game on the TV. After **Stop** or closing the game it is back on its previous device. A screen without speakers changes nothing. |
 | Settings → **Two players**, two games, two controllers | Player 1 and Player 2 tabs each start their own game; each game reacts only to its own controller and keeps it in the background. |

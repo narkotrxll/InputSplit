@@ -3,7 +3,7 @@
  * use it to label windows before anything is started.
  *
  * - `launcher`  a store or launcher window: isolating it does nothing for the game.
- * - `online`    an online game: InputSplit is meant for single-player and offline play.
+ * - `online`    an online game: PadLane is meant for single-player and offline play.
  * - `blocked`   refused before anything is injected. Used for games whose anti-cheat the
  *               helper cannot see on disk (VAC lives in Steam, not in the game folder).
  *

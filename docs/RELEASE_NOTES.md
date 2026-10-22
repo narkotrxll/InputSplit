@@ -1,4 +1,4 @@
-# InputSplit 0.1.0 — early preview
+# PadLane 0.1.0 — early preview
 
 First public preview. **Not yet verified with real games on Windows hardware** — please help by
 running the experiments in [docs/TESTING.md](TESTING.md) and reporting results.

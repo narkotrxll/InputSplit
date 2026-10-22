@@ -1,11 +1,11 @@
 {
   "name": "inputsplit",
-  "productName": "InputSplit",
+  "productName": "PadLane",
   "version": "0.1.0",
   "description": "Play on the TV with a controller while someone else keeps working on the same Windows PC.",
   "license": "MIT",
   "author": "narkotrxll",
-  "homepage": "https://github.com/narkotrxll/InputSplit",
+  "homepage": "https://github.com/narkotrxll/PadLane",
   "private": true,
   "main": "./out/main/index.js",
   "type": "module",

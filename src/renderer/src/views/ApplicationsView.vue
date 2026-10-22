@@ -41,7 +41,7 @@ async function select(window: WindowInfo): Promise<void> {
   })
 }
 
-// Refresh when the user comes back to InputSplit (e.g. after starting a game).
+// Refresh when the user comes back to PadLane (e.g. after starting a game).
 const onFocus = () => void windows.refresh()
 onMounted(() => {
   void windows.refresh()

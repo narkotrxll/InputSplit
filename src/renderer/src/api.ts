@@ -22,7 +22,7 @@ export class ApiError extends Error {
 
 function bridge() {
   if (typeof window === 'undefined' || window.inputsplit === undefined) {
-    throw new ApiError('noBridge', 'InputSplit must run inside its desktop app.')
+    throw new ApiError('noBridge', 'PadLane must run inside its desktop app.')
   }
   return window.inputsplit
 }

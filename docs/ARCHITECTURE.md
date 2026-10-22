@@ -1,4 +1,4 @@
-# InputSplit — Architecture
+# PadLane — Architecture
 
 > Status: Phase 1 (proof of concept) + Phase 2–4 foundation. Every claim about game
 > compatibility is unverified until it appears in `docs/COMPATIBILITY.md`.
@@ -10,14 +10,14 @@ Windows has one keyboard focus per session. When user A clicks into VS Code, the
 user B is playing on the TV receives "you lost focus" messages, sees that it is no longer
 the foreground window and usually pauses, mutes, stops reading the controller or minimises.
 At the same time, a game that *believes* it is focused would happily react to user A's
-typing. InputSplit fixes both sides **inside the game process only**: the game is told it
+typing. PadLane fixes both sides **inside the game process only**: the game is told it
 never lost focus, it keeps reading *its* controller, and it is blinded to keyboard and
 mouse. Nothing global is intercepted; user A's desktop keeps real focus and real input.
 
 ## 2. Processes
 
 ```
-┌───────────────────────────── InputSplit.exe (Electron) ─────────────────────────────┐
+┌───────────────────────────── PadLane.exe (Electron) ─────────────────────────────┐
 │ Renderer (Vue 3, sandboxed)                                                          │
 │   UI only. No Node. Talks to main through a typed, whitelisted preload API.          │
 │                    ▲ contextBridge (window.inputsplit)                               │
@@ -118,7 +118,7 @@ every call. Pass-through costs one atomic load.
 
 | Feature flag | Module | What it does | Origin |
 |--------------|--------|--------------|--------|
-| `ACTIVATION_SHIELD` | `activation_shield.cpp` | Subclasses **all** top-level windows of the process (re-scanned every second). Swallows `WM_ACTIVATE(WA_INACTIVE)`, `WM_ACTIVATEAPP(FALSE)`, `WM_KILLFOCUS`, `WM_IME_SETCONTEXT(FALSE)`; lets `WM_NCACTIVATE(FALSE)` reach `DefWindowProc` but not the game. When it turns on while the game is already in the background (the user just clicked *Start* in InputSplit), it posts one `WM_ACTIVATEAPP(TRUE)` / `WM_ACTIVATE` / `WM_SETFOCUS` so an already-paused game resumes — once, not in a loop. | NoFocusLoss, fixed N1/N2 |
+| `ACTIVATION_SHIELD` | `activation_shield.cpp` | Subclasses **all** top-level windows of the process (re-scanned every second). Swallows `WM_ACTIVATE(WA_INACTIVE)`, `WM_ACTIVATEAPP(FALSE)`, `WM_KILLFOCUS`, `WM_IME_SETCONTEXT(FALSE)`; lets `WM_NCACTIVATE(FALSE)` reach `DefWindowProc` but not the game. When it turns on while the game is already in the background (the user just clicked *Start* in PadLane), it posts one `WM_ACTIVATEAPP(TRUE)` / `WM_ACTIVATE` / `WM_SETFOCUS` so an already-paused game resumes — once, not in a loop. | NoFocusLoss, fixed N1/N2 |
 | `FOCUS_SPOOF` | `focus_spoof.cpp` | `GetForegroundWindow`, `GetActiveWindow`, `GetFocus` return the game window. | NoFocusLoss + ProtoInput |
 | `XINPUT_BACKGROUND` | `xinput_bridge.cpp` | Pre-loads all XInput DLL variants and hooks them (incl. ordinal 100 `XInputGetStateEx`). `XInputEnable(FALSE)` is ignored while active. Counts calls (proof that the game reads the pad). | ProtoInput + ours |
 | `XINPUT_BACKGROUND` (best effort) | `directinput_bridge.cpp` | DirectInput 8 controllers: patches the device vtables (found through a throw-away DirectInput object) so `SetCooperativeLevel(DISCL_FOREGROUND)` becomes `DISCL_BACKGROUND` for joysticks/gamepads only (keyboard and mouse stay foreground). Devices set up earlier are switched on their next `Acquire`; a read that fails with `DIERR_INPUTLOST` re-acquires once. Restored to the game's level when isolation stops. Counts controller reads. | Ours |
@@ -229,7 +229,7 @@ overlapped I/O on one worker thread: it waits for commands and sends `STATUS` ev
 
 - Refuse: anti-cheat detected (modules in the process, or anti-cheat files in the game
   folder), ARM64 target (no matching DLL), elevated target while we are not elevated,
-  AppContainer / protected process, system processes (`%WINDIR%`), InputSplit itself.
+  AppContainer / protected process, system processes (`%WINDIR%`), PadLane itself.
 - Anti-cheat refusal is a user setting (Settings → Safety, on by default). When it is off,
   the app passes `allowAntiCheat` to `checkTarget` / `startIsolation`, the helper reports the
   anti-cheat as a warning instead of a blocker, and the main process asks the user to accept

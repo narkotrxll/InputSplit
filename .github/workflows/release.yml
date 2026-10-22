@@ -74,8 +74,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          installer="InputSplit.exe"
+          installer="PadLane.exe"
           (cd dist && sha256sum "$installer" > "$installer.sha256")
+          # Versions from before the rename look for InputSplit.exe when they update themselves.
+          (cd dist && cp "$installer" InputSplit.exe && sha256sum InputSplit.exe > InputSplit.exe.sha256)
           cat > release-notes.md <<EOF
           ## Download
 
@@ -86,7 +88,7 @@ jobs:
           *"Windows protected your PC"*: click **More info → Run anyway**. Antivirus software may
           also warn. \`$installer.sha256\` holds the SHA-256 checksum of the installer.
 
-          InputSplit is an early preview meant for single-player / offline games. See the
+          PadLane is an early preview meant for single-player / offline games. See the
           [README](https://github.com/$GITHUB_REPOSITORY#readme) for what works and the known
           limitations.
           EOF
@@ -107,9 +109,11 @@ jobs:
               | sed -E '/^## New Contributors/,/^$/d'
           } >> release-notes.md
           gh release create "$TAG" \
+            dist/PadLane.exe \
+            dist/PadLane.exe.sha256 \
             dist/InputSplit.exe \
             dist/InputSplit.exe.sha256 \
             --target "$GITHUB_SHA" \
-            --title "InputSplit $VERSION" \
+            --title "PadLane $VERSION" \
             --notes-file release-notes.md \
             --latest

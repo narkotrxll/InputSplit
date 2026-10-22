@@ -56,7 +56,7 @@ const out = join(root, 'resources', 'licenses')
 mkdirSync(out, { recursive: true })
 writeFileSync(
   join(out, 'THIRD_PARTY_LICENSES.txt'),
-  `InputSplit third-party licenses\n${'='.repeat(72)}\n\n${native}\n\n${'='.repeat(72)}\nnpm packages bundled into the app\n${'='.repeat(72)}\n\n${sections.join('\n')}`,
+  `PadLane third-party licenses\n${'='.repeat(72)}\n\n${native}\n\n${'='.repeat(72)}\nnpm packages bundled into the app\n${'='.repeat(72)}\n\n${sections.join('\n')}`,
 )
 console.log(
   `Wrote ${entries.length} package licenses to resources/licenses/THIRD_PARTY_LICENSES.txt`,

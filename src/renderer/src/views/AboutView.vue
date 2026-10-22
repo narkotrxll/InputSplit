@@ -21,7 +21,7 @@ const credits = ['noFocusLoss', 'protoInput', 'minHook', 'json', 'stack'] as con
       <section class="flex items-start gap-5 rounded-2xl border border-line bg-surface p-6">
         <LogoMark :size="56" />
         <div class="min-w-0 flex-1">
-          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-text">InputSplit</h2>
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-text">PadLane</h2>
           <p class="text-[12.5px] text-text-faint">
             {{ $t('about.version', { version: backend.info?.version ?? '—' }) }}
           </p>

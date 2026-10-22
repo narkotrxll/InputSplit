@@ -19,7 +19,7 @@ export function createMainWindow(options: { show: boolean; dark: boolean }): Bro
     minWidth: 960,
     minHeight: 640,
     show: false,
-    title: 'InputSplit',
+    title: 'PadLane',
     backgroundColor: titleBarColors(options.dark).color,
     icon: nativeImage.createFromPath(iconPath('icon.png')),
     // Our own title bar with native Windows caption buttons (keeps Snap Layouts working).

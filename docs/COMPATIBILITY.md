@@ -22,7 +22,7 @@ everything works well.
 
 | Experiment | Windows 10 | Windows 11 | Notes |
 |------------|------------|------------|-------|
-| E1 XInput delivered in background without InputSplit | — | — | |
+| E1 XInput delivered in background without PadLane | — | — | |
 | E3 focus loss hidden | — | — | |
 | E4 controller in background | — | — | |
 | E5 keyboard isolation | — | — | |
@@ -42,15 +42,15 @@ everything works well.
 `src/shared/compatibility.ts` labels launchers and online games in the game picker and
 refuses games whose anti-cheat is invisible on disk (Valve Anti-Cheat, Roblox Hyperion).
 Per-game protection presets belong there too, but only for games verified in the table
-above. InputSplit also remembers locally how each game behaved the last time
+above. PadLane also remembers locally how each game behaved the last time
 (`compat-history.json` in the app data folder; executable names only).
 
 ## Known incompatible by design
 
 | Category | Why |
 |----------|-----|
-| Anti-cheat protected games (EAC, BattlEye, Vanguard, …) | InputSplit refuses to inject while anti-cheat protection is on (the default). With it off, the user is warned about bans before every start. |
+| Anti-cheat protected games (EAC, BattlEye, Vanguard, …) | PadLane refuses to inject while anti-cheat protection is on (the default). With it off, the user is warned about bans before every start. |
 | Games reading controllers only via Windows.Gaming.Input | The API delivers input to the focused window only. |
 | Games using GameInput without background focus policy | No background input by default. |
 | Exclusive fullscreen | Windows leaves exclusive fullscreen on focus loss; use Borderless Windowed. |
-| Games running as administrator | Run InputSplit as administrator too, or start the game normally. |
+| Games running as administrator | Run PadLane as administrator too, or start the game normally. |

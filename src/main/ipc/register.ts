@@ -58,10 +58,10 @@ type Handler<C extends InvokeChannel> = (
 ) => Promise<InvokeOutput<C>> | InvokeOutput<C>
 
 const EXTERNAL_LINKS = {
-  repository: 'https://github.com/narkotrxll/InputSplit',
-  issues: 'https://github.com/narkotrxll/InputSplit/issues',
-  license: 'https://github.com/narkotrxll/InputSplit/blob/main/LICENSE',
-  docs: 'https://github.com/narkotrxll/InputSplit/tree/main/docs',
+  repository: 'https://github.com/narkotrxll/PadLane',
+  issues: 'https://github.com/narkotrxll/PadLane/issues',
+  license: 'https://github.com/narkotrxll/PadLane/blob/main/LICENSE',
+  docs: 'https://github.com/narkotrxll/PadLane/tree/main/docs',
   donate: 'https://donatello.to/Narkotroll',
 } as const
 
@@ -115,7 +115,7 @@ export function registerIpc(deps: IpcDependencies): void {
 
   handle('windows:list', async () => {
     if (backend.getState().status !== 'ready') return []
-    // Never offer InputSplit's own processes as targets.
+    // Never offer PadLane's own processes as targets.
     const excludePids = app.getAppMetrics().map((metric) => metric.pid)
     return (await backend.request('listWindows', { excludePids })).windows
   })
@@ -236,11 +236,11 @@ export function registerIpc(deps: IpcDependencies): void {
     try {
       json = JSON.parse(await readFile(path, 'utf8'))
     } catch {
-      throw new AppException('invalidBackup', 'The file is not an InputSplit backup.')
+      throw new AppException('invalidBackup', 'The file is not an PadLane backup.')
     }
     const parsed = BackupSchema.safeParse(json)
     if (!parsed.success) {
-      throw new AppException('invalidBackup', 'The file is not an InputSplit backup.')
+      throw new AppException('invalidBackup', 'The file is not an PadLane backup.')
     }
     return parsed.data
   })

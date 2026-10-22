@@ -1,4 +1,4 @@
-/** Profiles started by InputSplit itself ("Play", automatic start, controller shortcut). */
+/** Profiles started by PadLane itself ("Play", automatic start, controller shortcut). */
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { AutomationState } from '@shared/domain'

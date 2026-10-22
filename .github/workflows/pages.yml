@@ -1,6 +1,6 @@
 name: Website
 
-# Publishes site/ to GitHub Pages (https://narkotrxll.github.io/InputSplit/), together with the
+# Publishes site/ to GitHub Pages (https://narkotrxll.github.io/PadLane/), together with the
 # app icon and the README screenshots. Needs Settings → Pages → Source: "GitHub Actions".
 # Skipped while the repository is private.
 on:

@@ -2,7 +2,7 @@ import type { Messages } from './en'
 
 export const fr: Messages = {
   app: {
-    name: 'InputSplit',
+    name: 'PadLane',
     tagline: 'Jouez sur la télé pendant que quelqu’un d’autre continue de travailler.',
   },
   nav: {
@@ -29,12 +29,12 @@ export const fr: Messages = {
       isolatingChecking: 'Vérification du jeu…',
       isolatingStarting: 'Connexion au jeu…',
       isolatingStopping: 'Retour du jeu à la normale…',
-      isolatingBackend: 'Démarrage du service InputSplit…',
+      isolatingBackend: 'Démarrage du service PadLane…',
       active: 'Le jeu garde sa manette pendant que vous utilisez le clavier et la souris ailleurs.',
       limited:
         'L’isolation fonctionne, mais certaines protections ne sont pas disponibles pour ce jeu.',
       error: 'Impossible de lancer l’isolation.',
-      backendError: 'Le service InputSplit n’est pas disponible.',
+      backendError: 'Le service PadLane n’est pas disponible.',
       disconnected: 'L’isolation fonctionne, mais la manette choisie n’est pas connectée.',
     },
   },
@@ -49,14 +49,14 @@ export const fr: Messages = {
       'Backend simulé — version de développement. Aucun appareil ni jeu réel n’est utilisé.',
     reason: {
       unsupportedPlatform:
-        'InputSplit fonctionne uniquement sous Windows 10 et 11. L’interface est affichée pour le développement.',
+        'PadLane fonctionne uniquement sous Windows 10 et 11. L’interface est affichée pour le développement.',
       helperMissing:
-        'Le module natif est introuvable. Réinstallez InputSplit (développeurs : compilez d’abord la partie native).',
-      hookMissing: 'InputSplitHook64.dll manque à côté du module. Réinstallez InputSplit.',
+        'Le module natif est introuvable. Réinstallez PadLane (développeurs : compilez d’abord la partie native).',
+      hookMissing: 'InputSplitHook64.dll manque à côté du module. Réinstallez PadLane.',
       helperCrashLoop: 'Le module natif a planté plusieurs fois de suite.',
       helperExited: 'Le module natif s’est arrêté de façon inattendue et redémarre.',
       protocolMismatch:
-        'Le module natif appartient à une autre version d’InputSplit. Réinstallez InputSplit.',
+        'Le module natif appartient à une autre version d’PadLane. Réinstallez PadLane.',
       helperStartFailed: 'Le module natif n’a pas démarré correctement.',
       stopped: 'Le module natif a été arrêté.',
     },
@@ -111,7 +111,7 @@ export const fr: Messages = {
     gameGone: 'Cette fenêtre n’est plus ouverte',
     protections: 'Protections',
     protectionsHint:
-      'Ce qu’InputSplit modifie dans le jeu. Seules les protections confirmées apparaissent comme actives.',
+      'Ce qu’PadLane modifie dans le jeu. Seules les protections confirmées apparaissent comme actives.',
     liveDiagnostics: 'Diagnostic en direct',
     openDiagnostics: 'Ouvrir le diagnostic',
     uptime: 'Actif depuis {time}',
@@ -121,7 +121,7 @@ export const fr: Messages = {
     limitations: 'Limites connues pour ce jeu',
     reasonCannotStart: {
       noTarget: 'Choisissez d’abord un jeu.',
-      backend: 'Le service InputSplit n’est pas actif.',
+      backend: 'Le service PadLane n’est pas actif.',
       blocked: 'Ce jeu ne peut pas être isolé.',
       checking: 'Vérification du jeu…',
       noFeatures: 'Activez au moins une protection.',
@@ -134,9 +134,9 @@ export const fr: Messages = {
       processExited: 'Le jeu a été fermé, l’isolation est donc terminée.',
       hookDisconnected: 'La connexion au jeu a été perdue. Le jeu est revenu à la normale.',
       emergencyStop: 'Arrêté avec le raccourci d’urgence. Le jeu est revenu à la normale.',
-      helperShutdown: 'L’isolation s’est terminée car le service InputSplit s’est arrêté.',
+      helperShutdown: 'L’isolation s’est terminée car le service PadLane s’est arrêté.',
       helperCrashed:
-        'Le service InputSplit s’est arrêté de façon inattendue. Les mesures de sécurité ont remis le jeu à la normale.',
+        'Le service PadLane s’est arrêté de façon inattendue. Les mesures de sécurité ont remis le jeu à la normale.',
       error: 'L’isolation s’est terminée à cause d’une erreur.',
     },
     counters: {
@@ -192,7 +192,7 @@ export const fr: Messages = {
       off: 'Désactivée',
     },
     reason: {
-      hookFailed: 'InputSplit n’a pas pu appliquer cette protection dans le jeu.',
+      hookFailed: 'PadLane n’a pas pu appliquer cette protection dans le jeu.',
       waitingForReads: 'Bougez un stick ou appuyez sur un bouton dans le jeu.',
       usesWindowsGamingInput:
         'Le jeu lit les manettes via Windows.Gaming.Input, qui ne fonctionne que pour la fenêtre active.',
@@ -219,47 +219,47 @@ export const fr: Messages = {
       'Ce jeu utilise Windows.Gaming.Input. Les entrées manette peuvent s’arrêter sans le focus.',
     gameInput: 'Ce jeu utilise GameInput. Les entrées manette peuvent s’arrêter sans le focus.',
     antiCheat:
-      'Ce jeu utilise un anti-triche. La protection est désactivée : InputSplit vous demandera d’accepter le risque de bannissement avant de démarrer.',
+      'Ce jeu utilise un anti-triche. La protection est désactivée : PadLane vous demandera d’accepter le risque de bannissement avant de démarrer.',
   },
   errors: {
-    invalidBackup: 'Ce fichier n’est pas une sauvegarde InputSplit.',
+    invalidBackup: 'Ce fichier n’est pas une sauvegarde PadLane.',
     title: 'Un problème est survenu',
     processNotFound: 'Le jeu n’est plus lancé. Relancez-le et choisissez sa fenêtre.',
-    selfProcess: 'InputSplit ne peut pas s’isoler lui-même.',
+    selfProcess: 'PadLane ne peut pas s’isoler lui-même.',
     elevated:
-      'Le jeu s’exécute en tant qu’administrateur. Lancez-le normalement ou exécutez InputSplit en tant qu’administrateur.',
+      'Le jeu s’exécute en tant qu’administrateur. Lancez-le normalement ou exécutez PadLane en tant qu’administrateur.',
     accessDenied:
-      'Windows n’autorise pas InputSplit à accéder à ce programme. Il est peut-être protégé.',
+      'Windows n’autorise pas PadLane à accéder à ce programme. Il est peut-être protégé.',
     systemProcess:
-      'Ceci fait partie de Windows. InputSplit ne modifie jamais les programmes système.',
-    appContainer: 'C’est une application du Store isolée. InputSplit ne peut pas l’utiliser.',
+      'Ceci fait partie de Windows. PadLane ne modifie jamais les programmes système.',
+    appContainer: 'C’est une application du Store isolée. PadLane ne peut pas l’utiliser.',
     unsupportedArchitecture:
-      'Ce jeu est conçu pour les processeurs ARM. InputSplit prend en charge les jeux 64 et 32 bits pour processeurs Intel et AMD.',
+      'Ce jeu est conçu pour les processeurs ARM. PadLane prend en charge les jeux 64 et 32 bits pour processeurs Intel et AMD.',
     antiCheat:
-      'Ce jeu est protégé par un système anti-triche. InputSplit refuse les jeux protégés, car les modifier peut faire bannir votre compte. Vous pouvez désactiver la protection anti-triche dans les Paramètres à vos risques.',
-    hookMissing: 'Une partie d’InputSplit est manquante. Réinstallez l’application.',
-    hookInvalid: 'Une partie d’InputSplit est endommagée. Réinstallez l’application.',
+      'Ce jeu est protégé par un système anti-triche. PadLane refuse les jeux protégés, car les modifier peut faire bannir votre compte. Vous pouvez désactiver la protection anti-triche dans les Paramètres à vos risques.',
+    hookMissing: 'Une partie d’PadLane est manquante. Réinstallez l’application.',
+    hookInvalid: 'Une partie d’PadLane est endommagée. Réinstallez l’application.',
     hookOutdated:
-      'Une ancienne version d’InputSplit est encore chargée dans le jeu. Relancez le jeu.',
+      'Une ancienne version d’PadLane est encore chargée dans le jeu. Relancez le jeu.',
     hookTimeout: 'Le jeu n’a pas répondu à temps. Réessayez une fois le jeu entièrement chargé.',
     hookDisconnected: 'La connexion au jeu a été perdue.',
     injectionFailed:
-      'InputSplit n’a pas pu se connecter au jeu. Votre antivirus l’a peut-être bloqué.',
-    injectionTimeout: 'Le jeu n’a pas répondu pendant la connexion d’InputSplit.',
-    attachFailed: 'InputSplit n’a pas pu démarrer dans le jeu.',
-    pipeFailed: 'InputSplit n’a pas pu ouvrir sa connexion avec le jeu.',
-    processExited: 'Le jeu s’est fermé pendant le démarrage d’InputSplit.',
+      'PadLane n’a pas pu se connecter au jeu. Votre antivirus l’a peut-être bloqué.',
+    injectionTimeout: 'Le jeu n’a pas répondu pendant la connexion d’PadLane.',
+    attachFailed: 'PadLane n’a pas pu démarrer dans le jeu.',
+    pipeFailed: 'PadLane n’a pas pu ouvrir sa connexion avec le jeu.',
+    processExited: 'Le jeu s’est fermé pendant le démarrage d’PadLane.',
     alreadyIsolated: 'Ce jeu est déjà isolé.',
     riskDeclined: 'L’isolation a été annulée, car le risque de bannissement n’a pas été accepté.',
     alreadyRunning: 'L’isolation est déjà en cours. Arrêtez-la d’abord.',
     targetChanged: 'Le jeu choisi a redémarré. Choisissez à nouveau sa fenêtre.',
-    backendUnavailable: 'Le service InputSplit n’est pas actif.',
-    helperTimeout: 'Le service InputSplit n’a pas répondu à temps.',
-    helperExited: 'Le service InputSplit s’est arrêté.',
+    backendUnavailable: 'Le service PadLane n’est pas actif.',
+    helperTimeout: 'Le service PadLane n’a pas répondu à temps.',
+    helperExited: 'Le service PadLane s’est arrêté.',
     helperCrashed:
-      'Le service InputSplit s’est arrêté de façon inattendue. Le jeu est revenu à la normale.',
+      'Le service PadLane s’est arrêté de façon inattendue. Le jeu est revenu à la normale.',
     protocolMismatch:
-      'Les composants d’InputSplit ne correspondent pas. Réinstallez l’application.',
+      'Les composants d’PadLane ne correspondent pas. Réinstallez l’application.',
     noFeatures: 'Activez au moins une protection.',
     invalidExecutable: 'Choisissez un fichier .exe valide.',
     profileNameTaken: 'Un profil portant ce nom existe déjà.',
@@ -352,7 +352,7 @@ export const fr: Messages = {
     bridge: {
       title: 'Manettes PlayStation et Switch comme manette Xbox',
       hint: 'Les DualShock 4, DualSense et Switch Pro apparaissent aux jeux isolés comme une manette Xbox sur un emplacement libre, sans pilote. La vibration fonctionne en USB. Activez-le pour les jeux qui ne voient pas ces manettes ; un jeu qui les prend déjà en charge peut réagir deux fois.',
-      badge: 'Via InputSplit',
+      badge: 'Via PadLane',
     },
     rate: {
       measure: 'Mesurer la fréquence d’interrogation',
@@ -434,7 +434,7 @@ export const fr: Messages = {
   },
   displays: {
     title: 'Choisir un écran',
-    hint: 'InputSplit peut déplacer la fenêtre du jeu sur cet écran au lancement de l’isolation et la remettre en place à l’arrêt. Vos paramètres d’affichage ne sont jamais modifiés.',
+    hint: 'PadLane peut déplacer la fenêtre du jeu sur cet écran au lancement de l’isolation et la remettre en place à l’arrêt. Vos paramètres d’affichage ne sont jamais modifiés.',
     primary: 'Principal',
     tv: 'TV',
     keep: 'Laisser le jeu où il est',
@@ -483,11 +483,11 @@ export const fr: Messages = {
   },
   settings: {
     title: 'Paramètres',
-    subtitle: 'Valeurs par défaut et comportement d’InputSplit.',
+    subtitle: 'Valeurs par défaut et comportement d’PadLane.',
     general: 'Général',
     closeToTray: 'Rester dans la zone de notification à la fermeture',
     closeToTrayHint:
-      'L’isolation continue ; rouvrez InputSplit depuis l’icône de la zone de notification.',
+      'L’isolation continue ; rouvrez PadLane depuis l’icône de la zone de notification.',
     startMinimized: 'Démarrer masqué dans la zone de notification',
     theme: 'Apparence',
     themeDark: 'Sombre',
@@ -511,18 +511,18 @@ export const fr: Messages = {
     emergencyHotkeyHint: 'Arrête immédiatement toute isolation, même si cette fenêtre est figée.',
     antiCheatProtection: 'Protection anti-triche',
     antiCheatProtectionHint:
-      'Refuse les jeux avec anti-triche, pour qu’InputSplit ne fasse pas bannir votre compte. Recommandé.',
+      'Refuse les jeux avec anti-triche, pour qu’PadLane ne fasse pas bannir votre compte. Recommandé.',
     antiCheatOff:
-      'Désactivée. Le risque de bannissement est pour vous : InputSplit vous avertit avant chaque jeu en ligne ou avec anti-triche.',
+      'Désactivée. Le risque de bannissement est pour vous : PadLane vous avertit avant chaque jeu en ligne ou avec anti-triche.',
     antiCheatDialogTitle: 'Désactiver la protection anti-triche ?',
     antiCheatDialogBody:
-      'InputSplit ne refusera plus les jeux avec anti-triche. Il charge son code dans le jeu, comme certains logiciels de triche, et ne le cache pas à l’anti-triche.',
+      'PadLane ne refusera plus les jeux avec anti-triche. Il charge son code dans le jeu, comme certains logiciels de triche, et ne le cache pas à l’anti-triche.',
     antiCheatDialogBan:
       'Le jeu peut bannir votre compte pour cela, parfois des jours plus tard et définitivement.',
     antiCheatDialogBlock:
       'Certains anti-triches empêchent quand même le jeu de démarrer ou le ferment.',
     antiCheatDialogAsk:
-      'InputSplit vous avertira à nouveau avant chaque jeu en ligne ou avec anti-triche.',
+      'PadLane vous avertira à nouveau avant chaque jeu en ligne ou avec anti-triche.',
     antiCheatDialogConfirm: 'Désactiver, j’accepte le risque',
     hotkeyRegistered: 'Enregistré',
     hotkeyNotRegistered: 'Non enregistré — une autre application utilise peut-être ce raccourci',
@@ -538,7 +538,7 @@ export const fr: Messages = {
   about: {
     title: 'À propos',
     description:
-      'InputSplit permet à deux personnes d’utiliser un même PC Windows en même temps : l’une continue de travailler au clavier et à la souris, l’autre joue sur la télé avec une manette.',
+      'PadLane permet à deux personnes d’utiliser un même PC Windows en même temps : l’une continue de travailler au clavier et à la souris, l’autre joue sur la télé avec une manette.',
     version: 'Version {version}',
     license: 'Gratuit et open source sous licence MIT.',
     repository: 'Code source',
@@ -554,16 +554,16 @@ export const fr: Messages = {
     },
     howItWorks: 'Fonctionnement',
     howItWorksBody:
-      'InputSplit charge un petit composant dans le jeu choisi. Dans le jeu, il masque les changements de focus, garde la manette active et bloque le clavier et la souris. Rien n’est modifié en dehors du jeu, et tout est annulé à l’arrêt.',
+      'PadLane charge un petit composant dans le jeu choisi. Dans le jeu, il masque les changements de focus, garde la manette active et bloque le clavier et la souris. Rien n’est modifié en dehors du jeu, et tout est annulé à l’arrêt.',
     risk: 'À utiliser de façon responsable',
     riskBody:
-      'Charger du code dans un autre programme, c’est ainsi que fonctionnent certains logiciels de triche. Par défaut, InputSplit refuse les jeux avec anti-triche, mais les jeux en ligne sans protection visible peuvent quand même l’interdire. Utilisez-le avec des jeux solo ou hors ligne.',
+      'Charger du code dans un autre programme, c’est ainsi que fonctionnent certains logiciels de triche. Par défaut, PadLane refuse les jeux avec anti-triche, mais les jeux en ligne sans protection visible peuvent quand même l’interdire. Utilisez-le avec des jeux solo ou hors ligne.',
     technical: 'Informations techniques',
   },
   onboarding: {
     step: 'Étape {n} sur {total}',
     welcome: {
-      title: 'Bienvenue dans InputSplit',
+      title: 'Bienvenue dans PadLane',
       body: 'Partagez un PC à deux : l’un travaille au clavier et à la souris, l’autre joue à la manette.',
       point1: 'Choisissez la fenêtre du jeu et la manette.',
       point2: 'Appuyez sur « Lancer l’isolation ».',
@@ -572,9 +572,9 @@ export const fr: Messages = {
     },
     risks: {
       title: 'Avant de commencer',
-      body: 'Pour que le jeu continue en arrière-plan, InputSplit y charge un petit composant.',
+      body: 'Pour que le jeu continue en arrière-plan, PadLane y charge un petit composant.',
       point1: 'Les jeux avec anti-triche sont refusés par défaut, pour protéger votre compte.',
-      point2: 'Utilisez InputSplit avec des jeux solo ou hors ligne.',
+      point2: 'Utilisez PadLane avec des jeux solo ou hors ligne.',
       point3: 'Certains antivirus peuvent signaler cette technique.',
       point4: 'Appuyez sur Ctrl+Alt+Maj+Q à tout moment pour tout arrêter.',
       acknowledge: 'J’ai compris',
@@ -607,7 +607,7 @@ export const fr: Messages = {
       'Les journaux contiennent uniquement des noms de programmes et des événements techniques, jamais ce que vous tapez. Ils restent sur cet ordinateur.',
   },
   tray: {
-    hint: 'InputSplit continue de tourner dans la zone de notification.',
+    hint: 'PadLane continue de tourner dans la zone de notification.',
   },
   shortcuts: {
     emergency: 'Arrêt d’urgence',
@@ -617,7 +617,7 @@ export const fr: Messages = {
     playHint: "Lance le jeu si nécessaire et l'isole dès que sa fenêtre apparaît.",
     autoStart: "Démarrer l'isolation automatiquement à l'ouverture de ce jeu",
     autoStartHint:
-      'Fonctionne tant que InputSplit est ouvert, même masqué dans la zone de notification.',
+      'Fonctionne tant que PadLane est ouvert, même masqué dans la zone de notification.',
     autoStartBadge: 'Automatique',
     launching: 'Lancement de {name}…',
     waiting: 'En attente de la fenêtre de {name}…',
@@ -647,15 +647,15 @@ export const fr: Messages = {
       'Démarre masqué dans la zone de notification, pour que les profils automatiques soient toujours prêts.',
     notifications: 'Notifications Windows',
     notificationsHint:
-      "Indique quand l'isolation démarre ou se termine pendant que InputSplit est en arrière-plan.",
+      "Indique quand l'isolation démarre ou se termine pendant que PadLane est en arrière-plan.",
   },
   compat: {
     launcher:
       'Ceci est un lanceur, pas le jeu. Lancez le jeu depuis celui-ci, puis choisissez la fenêtre du jeu.',
     online:
-      "Cela ressemble à un jeu en ligne. InputSplit est conçu pour les jeux solo et hors ligne : il peut ne pas fonctionner ici, et les règles du jeu peuvent l'interdire.",
+      "Cela ressemble à un jeu en ligne. PadLane est conçu pour les jeux solo et hors ligne : il peut ne pas fonctionner ici, et les règles du jeu peuvent l'interdire.",
     riskOff:
-      'La protection anti-triche est désactivée. InputSplit vous demandera d’accepter le risque de bannissement avant d’isoler ce jeu.',
+      'La protection anti-triche est désactivée. PadLane vous demandera d’accepter le risque de bannissement avant d’isoler ce jeu.',
     badgeLauncher: 'Lanceur',
     badgeOnline: 'En ligne',
     badgeBlocked: 'Protégé',
@@ -666,7 +666,7 @@ export const fr: Messages = {
       works: 'La dernière fois sur ce PC, tout a fonctionné avec ce jeu.',
       limited:
         "La dernière fois sur ce PC, certaines protections n'ont pas fonctionné avec ce jeu.",
-      failed: "La dernière fois sur ce PC, InputSplit n'a pas pu démarrer dans ce jeu.",
+      failed: "La dernière fois sur ce PC, PadLane n'a pas pu démarrer dans ce jeu.",
     },
     noReads: {
       title: 'Le jeu ne semble pas lire la manette',
@@ -688,14 +688,14 @@ export const fr: Messages = {
     works: 'Ça marche ! Cette manette sera utilisée pour les jeux.',
     displayTitle: 'Choisir la télévision',
     displayBody:
-      "InputSplit peut déplacer le jeu sur cet écran au démarrage de l'isolation, puis le remettre en place.",
+      "PadLane peut déplacer le jeu sur cet écran au démarrage de l'isolation, puis le remettre en place.",
     skip: 'Passer',
   },
   updates: {
     title: 'Mises à jour',
     auto: 'Mettre à jour automatiquement',
     autoHint:
-      "Vérifie GitHub toutes les quelques heures et télécharge les nouvelles versions en arrière-plan. Elles s'installent au redémarrage d'InputSplit.",
+      "Vérifie GitHub toutes les quelques heures et télécharge les nouvelles versions en arrière-plan. Elles s'installent au redémarrage d'PadLane.",
     check: 'Rechercher',
     checking: 'Recherche…',
     upToDate: 'Vous avez la dernière version ({version}).',
@@ -710,11 +710,11 @@ export const fr: Messages = {
       "Ceci est une version de développement : les mises à jour ne s'installent que dans l'application installée.",
     sidebar: 'Mise à jour disponible',
     ready: 'La version {version} est prête à être installée',
-    readyHint: "Elle s'installe aussi d'elle-même la prochaine fois que vous quittez InputSplit.",
+    readyHint: "Elle s'installe aussi d'elle-même la prochaine fois que vous quittez PadLane.",
     restart: 'Redémarrer et mettre à jour',
     sidebarReady: 'Redémarrer pour mettre à jour',
     errorUnreachable:
-      'GitHub ne montre pas les versions d’InputSplit : le dépôt est privé ou n’a pas encore de version. Téléchargez la nouvelle version manuellement.',
+      'GitHub ne montre pas les versions d’PadLane : le dépôt est privé ou n’a pas encore de version. Téléchargez la nouvelle version manuellement.',
     errorRateLimited: 'GitHub limite les vérifications pour le moment. Réessayez plus tard.',
     downloadManually: 'Télécharger manuellement',
     checkedAt: 'Vérifié à {time}',
@@ -730,7 +730,7 @@ export const fr: Messages = {
     noGame: 'Aucun jeu choisi',
     twoPlayers: 'Deux joueurs',
     sameGameHint:
-      'Le même jeu pour les deux : appuyez encore sur Jouer dans son profil. InputSplit lance une deuxième copie pour l’autre joueur, avec une manette et un écran libres (si le jeu autorise deux copies).',
+      'Le même jeu pour les deux : appuyez encore sur Jouer dans son profil. PadLane lance une deuxième copie pour l’autre joueur, avec une manette et un écran libres (si le jeu autorise deux copies).',
     twoPlayersHint:
       'Deux jeux en même temps, chacun avec sa manette. Le tableau de bord affiche un onglet par joueur.',
   },
@@ -743,19 +743,19 @@ export const fr: Messages = {
     all: 'Tous',
     emptyTitle: 'Aucun jeu installé trouvé',
     emptyHint:
-      'InputSplit cherche dans Steam, Epic Games et GOG Galaxy. Pour les autres jeux, créez un profil et choisissez le .exe avec Parcourir.',
+      'PadLane cherche dans Steam, Epic Games et GOG Galaxy. Pour les autres jeux, créez un profil et choisissez le .exe avec Parcourir.',
     noMatch: 'Aucun jeu ne correspond à la recherche.',
     hasProfile: 'A un profil',
     rescan: 'Chercher à nouveau',
     exeHint:
-      'InputSplit a choisi le fichier du jeu lui-même. Si le jeu est introuvable ou ne démarre pas, choisissez le bon .exe avec Parcourir.',
+      'PadLane a choisi le fichier du jeu lui-même. Si le jeu est introuvable ou ne démarre pas, choisissez le bon .exe avec Parcourir.',
   },
   report: {
     button: 'Signaler un problème',
     title: 'Signaler un problème',
-    body: 'InputSplit enregistre un rapport dans votre dossier Téléchargements et ouvre un nouveau ticket sur GitHub avec les détails déjà remplis. Décrivez-y ce qui s’est passé et joignez le fichier du rapport.',
+    body: 'PadLane enregistre un rapport dans votre dossier Téléchargements et ouvre un nouveau ticket sur GitHub avec les détails déjà remplis. Décrivez-y ce qui s’est passé et joignez le fichier du rapport.',
     contents:
-      'Le rapport contient la version de l’application, vos réglages InputSplit, le journal et le nom du .exe du jeu. Les titres de fenêtres et vos fichiers n’y figurent pas.',
+      'Le rapport contient la version de l’application, vos réglages PadLane, le journal et le nom du .exe du jeu. Les titres de fenêtres et vos fichiers n’y figurent pas.',
     account: 'Pour l’envoyer, il faut un compte GitHub gratuit.',
     create: 'Créer le rapport',
     done: 'Rapport enregistré',

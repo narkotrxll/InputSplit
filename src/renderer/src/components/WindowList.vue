@@ -33,7 +33,7 @@ const HISTORY_BADGES = {
   failed: { tone: 'warning', key: 'compat.badgeFailed' },
 } as const
 
-/** One badge from what InputSplit knows about the game: built-in list first, then history. */
+/** One badge from what PadLane knows about the game: built-in list first, then history. */
 function compatBadge(window: WindowInfo) {
   const kind = compat.entry(window.exeName)?.kind
   if (kind) return KIND_BADGES[kind]
