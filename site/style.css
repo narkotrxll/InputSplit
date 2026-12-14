@@ -1048,6 +1048,27 @@ details p {
   margin: 18px 0 0;
   font-size: 14px;
 }
+.cta .install-cmd {
+  margin: 10px 0 0;
+}
+.cta .install-cmd + .small {
+  margin-top: 12px;
+}
+.cta .install-cmd code {
+  display: inline-block;
+  font:
+    500 14px/1.4 ui-monospace,
+    'JetBrains Mono',
+    Consolas,
+    monospace;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
 
 footer {
   border-top: 1px solid var(--border);

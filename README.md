@@ -197,6 +197,12 @@ Download `InputSplit.exe` from the
 administrator rights are needed. After that InputSplit keeps itself up to date: it downloads
 new versions in the background and installs them when you restart it (Settings → Updates).
 
+With [winget](https://learn.microsoft.com/windows/package-manager/winget/) (built into Windows 10/11):
+
+```powershell
+winget install narkotrxll.InputSplit
+```
+
 With [Scoop](https://scoop.sh):
 
 ```powershell
